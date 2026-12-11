@@ -1,8 +1,24 @@
-﻿
+﻿@model AuctionHub.Web.ViewModels.Account.RestablecerContrasenaViewModel
 @{
-    ViewBag.Title = "RestablecerContrasena";
+    ViewBag.Title = "Restablecer contraseña";
 }
-
-<h2>RestablecerContrasena</h2>
-
-<!-- PERSONA E -->
+<h2>Elige una nueva contraseña</h2>
+@using (Html.BeginForm("RestablecerContrasena", "Account", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.UserId)
+    @Html.HiddenFor(m => m.Codigo)
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Contrasena, new { @class = "form-label" })
+        @Html.PasswordFor(m => m.Contrasena, new { @class = "form-control", autocomplete = "new-password" })
+        @Html.ValidationMessageFor(m => m.Contrasena, "", new { @class = "text-danger" })
+    </div>
+    <div class="mb-3">
+        @Html.LabelFor(m => m.ConfirmarContrasena, new { @class = "form-label" })
+        @Html.PasswordFor(m => m.ConfirmarContrasena, new { @class = "form-control", autocomplete = "new-password" })
+        @Html.ValidationMessageFor(m => m.ConfirmarContrasena, "", new { @class = "text-danger" })
+    </div>
+    <button type="submit" class="btn btn-success">Restablecer contraseña</button>
+}
+@section Scripts { @Scripts.Render("~/bundles/jqueryval") }

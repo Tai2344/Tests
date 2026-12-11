@@ -1,8 +1,16 @@
-﻿
+﻿@model bool
 @{
-    ViewBag.Title = "ConfirmarCorreo";
+    ViewBag.Title = "Confirmar correo";
 }
-
-<h2>ConfirmarCorreo</h2>
-
-<!-- PERSONA E -->
+@if (Model)
+{
+    <h2>Correo confirmado</h2>
+    <p>Tu cuenta está activa. Ya puedes iniciar sesión.</p>
+    @Html.ActionLink("Iniciar sesión", "Login", "Account", null, new { @class = "btn btn-primary" })
+}
+else
+{
+    <h2>No se pudo confirmar</h2>
+    <p>El enlace no es válido o venció. Puedes solicitar otro desde la opción de reenvío.</p>
+    @Html.ActionLink("Reenviar confirmación", "ReenviarConfirmacion", "Account", null, new { @class = "btn btn-secondary" })
+}

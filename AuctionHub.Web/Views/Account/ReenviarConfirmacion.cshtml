@@ -1,8 +1,18 @@
-﻿
+﻿@model AuctionHub.Web.ViewModels.Account.CorreoViewModel
 @{
-    ViewBag.Title = "ReenviarConfirmacion";
+    ViewBag.Title = "Reenviar confirmación";
 }
-
-<h2>ReenviarConfirmacion</h2>
-
-<!-- PERSONA E -->
+<h2>Reenviar confirmación de correo</h2>
+<p>Escribe el correo de tu cuenta. Si necesita confirmación, enviaremos un nuevo enlace.</p>
+@using (Html.BeginForm("ReenviarConfirmacion", "Account", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Correo, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Correo, new { @class = "form-control", type = "email", autocomplete = "email" })
+        @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger" })
+    </div>
+    <button type="submit" class="btn btn-success">Enviar enlace</button>
+}
+@section Scripts { @Scripts.Render("~/bundles/jqueryval") }
