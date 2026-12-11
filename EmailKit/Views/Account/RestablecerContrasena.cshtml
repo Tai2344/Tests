@@ -1,0 +1,27 @@
+﻿@model TuProyecto.Models.Account.RestablecerContrasenaViewModel
+@{
+    ViewBag.Title = "Restablecer contraseña";
+}
+<h2>Elija una nueva contraseña</h2>
+
+@using (Html.BeginForm("RestablecerContrasena", "Account", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.UserId)
+    @Html.HiddenFor(m => m.Codigo)
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    <div class="form-group">
+        @Html.LabelFor(m => m.Password)
+        @Html.PasswordFor(m => m.Password,
+                 new { @class = "form-control", autocomplete = "new-password" })
+        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.ConfirmarPassword)
+        @Html.PasswordFor(m => m.ConfirmarPassword,
+                 new { @class = "form-control", autocomplete = "new-password" })
+        @Html.ValidationMessageFor(m => m.ConfirmarPassword, "", new { @class = "text-danger" })
+    </div>
+    <button type="submit" class="btn btn-primary">Restablecer contraseña</button>
+}
+@section Scripts { @Scripts.Render("~/bundles/jqueryval") }

@@ -1,0 +1,7 @@
+<!-- En Web.config: el atributo file="Secrets.config" carga las claves Smtp:* -->
+<appSettings file="Secrets.config">
+  <!-- tus claves normales -->
+</appSettings>
+
+<!-- En .gitignore: -->
+<!-- Secrets.config -->

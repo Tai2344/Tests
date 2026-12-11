@@ -1,0 +1,16 @@
+// En AccountController.Registro (POST), tras CreateAsync exitoso:
+if (resultado.Succeeded)
+{
+    await EnviarCorreoConfirmacionAsync(usuario.Id);   // viene del partial
+    return RedirectToAction("RegistroConfirmacion");
+}
+
+// En AccountController.Login (POST), DESPUÉS de validar la contraseña:
+if (!await UserManager.IsEmailConfirmedAsync(usuario.Id))
+{
+    ModelState.AddModelError("", "Debe confirmar su correo electrónico antes de iniciar sesión.");
+    return View(modelo);
+}
+
+// En Views/Account/Login.cshtml, debajo del formulario:
+// <p>@Html.ActionLink("¿Olvidó su contraseña?", "OlvideContrasena", "Account")</p>

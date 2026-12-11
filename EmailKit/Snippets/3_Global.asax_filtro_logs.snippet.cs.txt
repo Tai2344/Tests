@@ -1,0 +1,9 @@
+// OPCIONAL pero recomendado si usas Serilog + SerilogWeb.Classic.
+// SerilogWeb.Classic registra cada request con su query string completo, o sea
+// userId + token de reset/confirmación quedan escritos en disco.
+// Agregar a la configuración del logger en Application_Start:
+
+.Filter.ByExcluding(e =>
+    e.Properties.TryGetValue("SourceContext", out var src) &&
+    src.ToString().Contains("SerilogWeb.Classic") &&
+    e.RenderMessage().IndexOf("codigo=", System.StringComparison.OrdinalIgnoreCase) >= 0)

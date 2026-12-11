@@ -1,0 +1,30 @@
+// En ApplicationUserManager.Create(...) -- IdentityConfig.cs
+// Las 3 piezas son necesarias. Sin UserTokenProvider, los tokens de confirmación
+// y reset lanzan excepción; sin RequireUniqueEmail, FindByEmailAsync no es confiable.
+
+manager.UserValidator = new UserValidator<ApplicationUser>(manager)
+{
+    AllowOnlyAlphanumericUserNames = false,
+    RequireUniqueEmail = true
+};
+
+manager.EmailService = new EmailService();
+
+var dataProtectionProvider = options.DataProtectionProvider;
+if (dataProtectionProvider != null)
+{
+    manager.UserTokenProvider =
+        new DataProtectorTokenProvider<ApplicationUser>(
+            dataProtectionProvider.Create("ASP.NET Identity"))
+        {
+            TokenLifespan = TimeSpan.FromHours(2)
+        };
+}
+
+// OPCIONAL: código de 2 factores por correo (solo si usas 2FA)
+manager.RegisterTwoFactorProvider("Código por correo",
+    new EmailTokenProvider<ApplicationUser>
+    {
+        Subject = "Código de seguridad",
+        BodyFormat = "Su código de seguridad es {0}"
+    });
