@@ -1,0 +1,61 @@
+﻿
+@model AuctionHub.Web.ViewModels.Perfil.SolicitudVendedorViewModel
+
+@{
+    ViewBag.Title = "Solicitar rol de vendedor";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="mb-4">
+            <h1 class="h3 mb-2">Solicitar ser vendedor</h1>
+            <p class="text-secondary-ah mb-0">
+                Completa tus datos para que un administrador pueda revisar tu solicitud.
+                Si es aprobada, conservarás tu rol de Comprador y también tendrás el rol de Vendedor.
+            </p>
+        </div>
+
+        <div class="card p-4 p-md-5">
+            @using (Html.BeginForm("SolicitarVendedor", "Perfil", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                if (ViewData.ModelState.ContainsKey("") && ViewData.ModelState[""].Errors.Count > 0)
+                {
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                }
+                
+        <div class="mb-3">
+            @Html.LabelFor(m => m.NombreCompleto, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.NombreCompleto, new { @class = "form-control", placeholder = "Nombre y apellidos" })
+            @Html.ValidationMessageFor(m => m.NombreCompleto, "", new { @class = "text-danger small" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.Documento, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.Documento, new { @class = "form-control", placeholder = "Identificación" })
+            @Html.ValidationMessageFor(m => m.Documento, "", new { @class = "text-danger small" })
+        </div>
+
+        <div class="mb-4">
+            @Html.LabelFor(m => m.Motivo, new { @class = "form-label" })
+            @Html.TextAreaFor(m => m.Motivo, new { @class = "form-control", rows = "4", placeholder = "Explica brevemente por qué deseas ser vendedor..." })
+            @Html.ValidationMessageFor(m => m.Motivo, "", new { @class = "text-danger small" })
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary">
+                Enviar solicitud
+            </button>
+
+            @Html.ActionLink("Cancelar", "Index", "Perfil", null,
+                     new { @class = "btn btn-outline-secondary" })
+        </div>
+    }
+        </div>
+
+        <p class="small text-secondary-ah mt-3">
+            Tus datos de contacto no serán públicos. Según las reglas de AuctionHub,
+            únicamente el administrador podrá consultarlos al revisar la solicitud.
+        </p>
+    </div>
+</div>

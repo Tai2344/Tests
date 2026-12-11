@@ -1,0 +1,11 @@
+﻿@model AuctionHub.Web.ViewModels.Shared.RarityBadgeViewModel
+
+@{
+    string css;
+    if (Model.Rareza == "Común") { css = "rarity-comun"; }
+    else if (Model.Rareza == "Rara") { css = "rarity-rara"; }
+    else if (Model.Rareza == "Épica") { css = "rarity-epica"; }
+    else if (Model.Rareza == "Legendaria") { css = "rarity-legendaria"; }
+    else { css = "rarity-comun"; }
+}
+<span class="rarity-badge @css">@Model.Rareza</span>

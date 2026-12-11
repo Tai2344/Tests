@@ -1,0 +1,117 @@
+﻿@model AuctionHub.Web.ViewModels.Billetera.BilleteraViewModel
+@using System.Globalization
+
+@{
+    ViewBag.Title = "Mi Billetera";
+    var formato = CultureInfo.GetCultureInfo("es-ES");
+}
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["Exito"]
+    </div>
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Mi Billetera</h1>
+        <p class="text-secondary-ah mb-0">
+            Consulta tus monedas y movimientos.
+        </p>
+    </div>
+
+    <a href="@Url.Action("Recargar", "Billetera")"
+       class="btn btn-primary">
+        Recargar monedas
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="surface p-3 h-100">
+            <h2 class="h6 text-secondary-ah">Saldo disponible</h2>
+            <p class="h4 mb-0">
+                @Model.SaldoDisponible.ToString("N0", formato) monedas
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="surface p-3 h-100">
+            <h2 class="h6 text-secondary-ah">Saldo retenido</h2>
+            <p class="h4 mb-0">
+                @Model.SaldoRetenido.ToString("N0", formato) monedas
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="surface p-3 h-100">
+            <h2 class="h6 text-secondary-ah">Saldo total</h2>
+            <p class="h4 mb-0">
+                @Model.SaldoTotal.ToString("N0", formato) monedas
+            </p>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Historial de movimientos</h2>
+
+@if (Model.Movimientos.Count == 0)
+{
+    @Html.Partial(
+            "_EmptyState",
+            new AuctionHub.Web.ViewModels.Shared.EmptyStateViewModel
+            {
+                Titulo = "Todavía no hay movimientos",
+                Descripcion = "Aquí aparecerá el historial de tu billetera."
+            })
+}
+else
+{
+    <div class="surface">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha (Costa Rica)</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Descripción</th>
+                        <th scope="col" class="text-end">Monto</th>
+                        <th scope="col" class="text-end">
+                            Disponible resultante
+                        </th>
+                        <th scope="col" class="text-end">
+                            Retenido resultante
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var movimiento in Model.Movimientos)
+                    {
+                        <tr>
+                            <td>
+                                @movimiento.Fecha.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+                            <td>@movimiento.Tipo</td>
+                            <td>@movimiento.Descripcion</td>
+                            <td class="text-end">
+                                @movimiento.Monto.ToString(
+                                         "+#,0;-#,0;0", formato)
+                            </td>
+                            <td class="text-end">
+                                @movimiento.SaldoDisponibleResultante.ToString(
+                                         "N0", formato)
+                            </td>
+                            <td class="text-end">
+                                @movimiento.SaldoRetenidoResultante.ToString(
+                                         "N0", formato)
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

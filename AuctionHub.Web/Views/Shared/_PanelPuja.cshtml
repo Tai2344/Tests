@@ -1,0 +1,119 @@
+﻿@model AuctionHub.Web.ViewModels.Catalogo.SubastaDetalleViewModel
+
+<div id="panel-puja"
+     data-subasta-id="@Model.Id"
+     data-estado-url="@Url.Content("~/api/subastas/" + Model.Id + "/estado")"
+     data-pujar-url="@Url.Content("~/api/subastas/" + Model.Id + "/pujas")"
+     data-saldo-url="@Url.Action("Saldo", "Billetera")"
+     data-autenticado="@Model.UsuarioAutenticado.ToString().ToLowerInvariant()"
+     data-propietario="@Model.EsVendedorPropietario.ToString().ToLowerInvariant()"
+     data-rol-permitido="@((User.IsInRole("Comprador") || User.IsInRole("Vendedor")).ToString().ToLowerInvariant())"
+     data-alias="@User.Identity.Name">
+
+    <div id="puja-mensaje" role="status" aria-live="polite"></div>
+
+    <div class="mb-3">
+        <span class="text-secondary-ah d-block">Estado</span>
+        <strong id="puja-estado">@Model.EstadoSubasta</strong>
+    </div>
+
+    <div class="mb-3">
+        <span class="text-secondary-ah d-block">Precio actual</span>
+        <strong id="puja-precio">
+            @Model.PrecioActual.ToString("N0")
+        </strong>
+        <span>monedas</span>
+    </div>
+
+    <div class="mb-3">
+        <span class="text-secondary-ah d-block">Líder actual</span>
+        <strong id="puja-lider">
+            @(string.IsNullOrWhiteSpace(Model.LiderAlias)
+                ? "Sin pujas"
+                : Model.LiderAlias)
+        </strong>
+    </div>
+
+    @if (!Model.UsuarioAutenticado)
+    {
+        <div class="alert alert-info">
+            Inicia sesión para participar.
+        </div>
+
+        <a href="@Url.Action(
+                     "Login",
+                     "Account",
+                     new { returnUrl = Request.RawUrl })"
+           class="btn btn-primary w-100">
+            Inicia sesión para pujar
+        </a>
+    }
+    else if (Model.EsVendedorPropietario)
+    {
+        <div class="alert alert-info">
+            No puedes pujar en tu propia subasta.
+        </div>
+    }
+    else if (!(User.IsInRole("Comprador") || User.IsInRole("Vendedor")))
+    {
+        <div class="alert alert-info">
+            Tu cuenta no tiene permiso para pujar.
+        </div>
+    }
+    else
+    {
+        <div class="mb-3">
+            <span class="text-secondary-ah d-block">
+                Saldo disponible
+            </span>
+            <strong id="puja-saldo"
+                    data-valor="@Model.SaldoDisponible">
+                @Model.SaldoDisponible.ToString("N0")
+            </strong>
+            <span>monedas</span>
+        </div>
+
+        <div id="puja-sin-saldo"
+             class="alert alert-warning"
+             hidden>
+            No tienes saldo suficiente.
+            <a href="@Url.Action("Recargar", "Billetera")">
+                Recargar monedas
+            </a>
+        </div>
+
+        <form id="form-puja">
+            @Html.AntiForgeryToken()
+
+            <label for="puja-monto" class="form-label">
+                Tu oferta
+            </label>
+
+            <input type="number"
+                   id="puja-monto"
+                   name="Monto"
+                   class="form-control mb-2"
+                   min="@Model.SiguientePujaMinima"
+                   max="@int.MaxValue"
+                   step="1"
+                   required
+                   value="@Model.SiguientePujaMinima" />
+
+            <p class="text-secondary-ah">
+                Puja mínima:
+                <strong id="puja-minima">
+                    @Model.SiguientePujaMinima.ToString("N0")
+                </strong>
+                monedas.
+            </p>
+
+            <button type="submit"
+                    id="puja-enviar"
+                    class="btn btn-primary w-100"
+                    disabled>
+                Consultando estado…
+            </button>
+        </form>
+    }
+</div>
+<script src="@Url.Content("~/Scripts/detalle-puja.js")" defer></script>

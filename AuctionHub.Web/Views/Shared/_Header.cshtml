@@ -1,0 +1,105 @@
+﻿@using AuctionHub.Web.ViewModels.Shared
+
+<header class="border-bottom" style="border-color:var(--ah-border);">
+    <div class="container d-flex align-items-center flex-wrap gap-3 py-2" style="max-width:1280px;min-height:64px;">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="@Url.Action("Index", "Home")" style="color:var(--ah-text);min-width:220px;">
+            <span class="d-inline-flex align-items-center justify-content-center" style="width:30px;height:30px;border-radius:4px;background:var(--ah-accent);color:var(--ah-on-accent);font-weight:700;">A</span>
+            <span><strong class="d-block">AuctionHub</strong><small class="d-block text-secondary-ah" style="font-size:11px;">Plataforma de subastas de videojuegos</small></span>
+        </a>
+
+        <form class="flex-grow-1 position-relative" style="max-width:420px;" action="@Url.Action("Index", "Catalogo")" method="get">
+            <svg class="position-absolute text-muted-ah" style="left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="6" />
+                <line x1="20" y1="20" x2="14.5" y2="14.5" />
+            </svg>
+            <input type="search" name="q" class="form-control ps-5" placeholder="Buscar skins, armas, items..." />
+        </form>
+
+        <nav class="d-flex align-items-center gap-3 flex-grow-1" style="font-size:.875rem;">
+            @if (User.Identity.IsAuthenticated && (User.IsInRole("Comprador") || User.IsInRole("Vendedor")))
+            {
+                <a class="nav-link d-inline-flex align-items-center gap-1 p-0 text-secondary-ah" href="@Url.Action("Index", "Pujas")">
+                    <svg style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="20" x2="4" y2="14" />
+                        <line x1="12" y1="20" x2="12" y2="9" />
+                        <line x1="20" y1="20" x2="20" y2="4" />
+                    </svg>
+                    Mis Pujas
+                </a>
+
+                <a class="nav-link d-inline-flex align-items-center gap-1 p-0 text-secondary-ah" href="@Url.Action("Index", "Inventario")">
+                    <svg style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="7" width="18" height="13" rx="1" />
+                        <path d="M3 7l9-4 9 4" />
+                        <line x1="12" y1="7" x2="12" y2="20" />
+                    </svg>
+                    Inventario
+                </a>
+
+                <a class="nav-link d-inline-flex align-items-center gap-1 p-0 text-secondary-ah" href="@Url.Action("Index", "Billetera")">
+                    <svg style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="6" width="20" height="14" rx="2" />
+                        <path d="M2 10h20" />
+                        <circle cx="17" cy="15" r="1.3" fill="currentColor" stroke="none" />
+                    </svg>
+                    Billetera
+                </a>
+            }
+
+            @if (User.IsInRole("Vendedor"))
+            {
+                <a class="nav-link d-inline-flex align-items-center gap-1 p-0 text-secondary-ah" href="@Url.Action("MisSubastas", "Vendedor")">
+                    <svg style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 9l1-5h16l1 5" />
+                        <rect x="3" y="9" width="18" height="11" rx="1" />
+                        <rect x="9" y="14" width="6" height="6" />
+                    </svg>
+                    Panel de vendedor
+                </a>
+            }
+
+            @if (User.IsInRole("Administrador"))
+            {
+                <a class="nav-link d-inline-flex align-items-center gap-1 p-0 text-secondary-ah" href="@Url.Action("Solicitudes", "Administracion")">
+                    <svg style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" />
+                        <polyline points="9 12 11 14 15 10" />
+                    </svg>
+                    Panel de administración
+                </a>
+            }
+        </nav>
+
+        <div class="d-flex align-items-center gap-2 ms-auto">
+            @if (User.Identity.IsAuthenticated)
+            {
+                if (User.IsInRole("Comprador") || User.IsInRole("Vendedor"))
+                {
+                    @Html.Action("SaldoHeader", "Billetera")
+                }
+
+                <div class="dropdown">
+                    <button type="button" class="d-inline-flex align-items-center justify-content-center surface border-0" style="width:32px;height:32px;border-radius:4px;font-weight:600;" data-bs-toggle="dropdown" aria-expanded="false">
+                        @User.Identity.Name.Substring(0, 1).ToUpper()
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><span class="dropdown-item-text text-secondary-ah" style="font-size:12px;">@User.Identity.Name</span></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li><a class="dropdown-item" href="@Url.Action("Index", "Perfil")">Ver perfil</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("Login", "Account")">Cambiar de usuario</a></li>
+                        <li>
+                            <form action="@Url.Action("LogOff", "Account")" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="dropdown-item">Cerrar sesión</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            }
+            else
+            {
+                <a class="btn btn-primary" href="@Url.Action("Login", "Account")">Iniciar sesión</a>
+            }
+        </div>
+    </div>
+</header>

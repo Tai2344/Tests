@@ -1,0 +1,179 @@
+﻿@model AuctionHub.Web.ViewModels.Administracion.SolicitudesViewModel
+@using AuctionHub.Web.ViewModels.Shared
+@{
+    ViewBag.Title = "Solicitudes de vendedor";
+}
+
+@section styles {
+    <style>
+        .req-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid currentColor;
+            border-radius: 4px;
+            padding: 3px 9px;
+            font-size: .75rem;
+            font-weight: 600;
+        }
+
+            .req-badge::before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+
+        .req-pendiente {
+            color: var(--ah-state-encierre);
+        }
+
+        .req-aprobada {
+            color: var(--ah-accent);
+        }
+
+        .req-rechazada {
+            color: var(--ah-danger);
+        }
+    </style>
+}
+
+@Html.Partial("_AdministracionMenu")
+
+<div class="mb-3">
+    <h1 class="h3 mb-1">Solicitudes de vendedor</h1>
+    <p class="text-secondary-ah mb-0">Revisa los datos de contacto y decide si habilitas al usuario como vendedor.</p>
+</div>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Exito"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a href="@Url.Action("Solicitudes", "Administracion")"
+       class="btn btn-sm @(string.IsNullOrEmpty(Model.EstadoSeleccionado) ? "btn-primary" : "btn-outline-secondary")">Todas</a>
+    @foreach (var estado in Model.Estados)
+    {
+        <a href="@Url.Action("Solicitudes", "Administracion", new { estado = estado })"
+           class="btn btn-sm @(estado == Model.EstadoSeleccionado ? "btn-primary" : "btn-outline-secondary")">@estado</a>
+    }
+</div>
+
+@if (Model.Solicitudes.Count == 0)
+{
+    @Html.Partial("_EmptyState", new EmptyStateViewModel
+    {
+        Titulo = "No hay solicitudes",
+        Descripcion = "No se encontraron solicitudes con este filtro.",
+        TextoBoton = "Ver todas",
+        UrlBoton = Url.Action("Solicitudes", "Administracion")
+    })
+}
+else
+{
+    foreach (var s in Model.Solicitudes)
+    {
+        string css = s.Estado == "Aprobada" ? "req-aprobada" : (s.Estado == "Rechazada" ? "req-rechazada" : "req-pendiente");
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                    <div>
+                        <h2 class="h5 mb-1">@s.Alias</h2>
+                        <span class="text-secondary-ah" style="font-size:12px;">Solicitud enviada: @s.FechaSolicitudTexto</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        @if (s.UsuarioSuspendido)
+                        {
+                            <span class="state-badge state-bloqueada">Usuario suspendido</span>
+                        }
+                        <span class="req-badge @css">@s.Estado</span>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <small class="text-secondary-ah d-block">Correo electrónico</small>
+                        <span>@s.Correo</span>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <small class="text-secondary-ah d-block">Nombre completo</small>
+                        <span>@s.NombreCompleto</span>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <small class="text-secondary-ah d-block">Documento</small>
+                        <span>@s.Documento</span>
+                    </div>
+                    <div class="col-12">
+                        <small class="text-secondary-ah d-block">Motivo de la solicitud</small>
+                        <span>@s.Motivo</span>
+                    </div>
+                </div>
+
+                @if (s.Estado == "Pendiente")
+                {
+                    <hr />
+
+                    if (s.UsuarioSuspendido)
+                    {
+                        <div class="alert alert-secondary py-2" style="font-size:.875rem;">
+                            No se puede aprobar la solicitud de un usuario suspendido.
+                        </div>
+                    }
+
+                    <div class="d-flex flex-wrap gap-2">
+                        @using (Html.BeginForm("AprobarSolicitud", "Administracion", FormMethod.Post, new { @class = "d-inline" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("id", s.Id)
+                            <button type="submit" class="btn btn-primary btn-sm" @(s.UsuarioSuspendido ? "disabled" : "")>Aprobar</button>
+                        }
+                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                                data-bs-toggle="collapse" data-bs-target="#rechazo-@s.Id">
+                            Rechazar
+                        </button>
+                    </div>
+
+                    <div class="collapse mt-3" id="rechazo-@s.Id">
+                        @using (Html.BeginForm("RechazarSolicitud", "Administracion", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            @Html.Hidden("id", s.Id)
+                            <label class="text-secondary-ah mb-1" style="font-size:12px;" for="motivo-@s.Id">Motivo del rechazo (máx. 200 caracteres)</label>
+                            <textarea id="motivo-@s.Id" name="motivo" class="form-control mb-2" rows="2" maxlength="200" required
+                                      placeholder="Explica por qué se rechaza la solicitud"></textarea>
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Confirmar rechazo</button>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <hr />
+                    <div class="text-secondary-ah" style="font-size:.875rem;">
+                        Revisada por <strong>@s.RevisorAlias</strong> · @s.FechaRevisionTexto
+                    </div>
+
+                    if (s.Estado == "Rechazada" && !string.IsNullOrEmpty(s.MotivoRechazo))
+                    {
+                        <div class="mt-2" style="color:var(--ah-danger);font-size:.875rem;">
+                            <strong>Motivo:</strong> @s.MotivoRechazo
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    }
+}

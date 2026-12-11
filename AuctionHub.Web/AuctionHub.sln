@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuctionHub.Web", "AuctionHub.Web.csproj", "{14BCB9B0-3EAF-41A7-9524-3797EC19C29E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuctionHub.Application", "..\AuctionHub.Application\AuctionHub.Application.csproj", "{34B84F4A-AD34-4683-9580-81197D92B3B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuctionHub.Infrastructure", "..\AuctionHub.Infrastructure\AuctionHub.Infrastructure.csproj", "{115DB6FE-209F-4C5F-ACF3-BE9A5E8F8DBE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuctionHub.Domain", "..\AuctionHub.Domain\AuctionHub.Domain.csproj", "{13DBB498-8628-4705-BB80-5A3B395B0CBF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuctionHub.Tests", "..\AuctionHub.Tests\AuctionHub.Tests.csproj", "{2C8B06C2-D952-4DFD-8DDA-722161F17230}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{14BCB9B0-3EAF-41A7-9524-3797EC19C29E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14BCB9B0-3EAF-41A7-9524-3797EC19C29E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14BCB9B0-3EAF-41A7-9524-3797EC19C29E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{14BCB9B0-3EAF-41A7-9524-3797EC19C29E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{34B84F4A-AD34-4683-9580-81197D92B3B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{34B84F4A-AD34-4683-9580-81197D92B3B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{34B84F4A-AD34-4683-9580-81197D92B3B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{34B84F4A-AD34-4683-9580-81197D92B3B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{115DB6FE-209F-4C5F-ACF3-BE9A5E8F8DBE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{115DB6FE-209F-4C5F-ACF3-BE9A5E8F8DBE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{115DB6FE-209F-4C5F-ACF3-BE9A5E8F8DBE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{115DB6FE-209F-4C5F-ACF3-BE9A5E8F8DBE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13DBB498-8628-4705-BB80-5A3B395B0CBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13DBB498-8628-4705-BB80-5A3B395B0CBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13DBB498-8628-4705-BB80-5A3B395B0CBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13DBB498-8628-4705-BB80-5A3B395B0CBF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C8B06C2-D952-4DFD-8DDA-722161F17230}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C8B06C2-D952-4DFD-8DDA-722161F17230}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C8B06C2-D952-4DFD-8DDA-722161F17230}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C8B06C2-D952-4DFD-8DDA-722161F17230}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FEC18C75-B879-4BBA-9303-2526D5EA1B95}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,16 @@
+﻿@{
+    ViewBag.Title = "Página no encontrada";
+}
+
+<div class="container py-5 text-center">
+    <h1 class="display-4 text-warning">404</h1>
+    <h2 class="h3">Página no encontrada</h2>
+    <p class="text-secondary-ah">
+        La página que buscas no existe o ya no está disponible.
+    </p>
+
+    <a href="@Url.Action("Index", "Home")"
+       class="btn btn-primary">
+        Volver al inicio
+    </a>
+</div>

@@ -1,0 +1,15 @@
+﻿@model AuctionHub.Web.ViewModels.Shared.EmptyStateViewModel
+
+<div class="surface p-5 text-center">
+    <h2 class="h5">@Model.Titulo</h2>
+
+    @if (!string.IsNullOrEmpty(Model.Descripcion))
+    {
+        <p class="text-secondary-ah mb-3">@Model.Descripcion</p>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.UrlBoton) && !string.IsNullOrEmpty(Model.TextoBoton))
+    {
+        <a href="@Model.UrlBoton" class="btn btn-primary">@Model.TextoBoton</a>
+    }
+</div>

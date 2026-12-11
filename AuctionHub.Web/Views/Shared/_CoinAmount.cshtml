@@ -1,0 +1,21 @@
+﻿@model AuctionHub.Web.ViewModels.Shared.CoinAmountViewModel 
+    @using AuctionHub.Web.Helpers
+
+@{
+    string textoMonto = MonedaHelper.Formatear(Model.Monto);
+    string signo = Model.MostrarSigno && Model.Monto > 0 ? "+" : "";
+}
+<span class="coin-amount">
+    @if (Model.MostrarSigno)
+    {
+        <span class="sign-neutral">@signo@textoMonto</span>
+    }
+    else
+    {
+        <span>@textoMonto</span>
+    }
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="#D4AF37" />
+        <circle cx="12" cy="12" r="10" stroke="#B8932B" stroke-width="1" />
+    </svg>
+</span>

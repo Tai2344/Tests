@@ -1,0 +1,1 @@
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="AuctionHub.Web.MvcApplication" Language="C#" %>

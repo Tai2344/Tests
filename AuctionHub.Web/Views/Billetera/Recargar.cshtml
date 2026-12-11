@@ -1,0 +1,70 @@
+﻿@model AuctionHub.Web.ViewModels.Billetera.RecargaViewModel
+
+@{
+    ViewBag.Title = "Recargar monedas";
+}
+
+<h1 class="h3 mb-1">Recargar monedas</h1>
+<p class="text-secondary-ah mb-4">
+    Agrega monedas virtuales a tu billetera.
+</p>
+
+<div class="row">
+    <div class="col-md-8 col-lg-6">
+        <div class="surface p-4">
+            @using (Html.BeginForm("Recargar", "Billetera", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(
+                         true,
+                         "",
+                         new { @class = "text-danger mb-3", role = "alert" })
+
+                <div class="mb-3">
+                    @Html.LabelFor(
+                             m => m.Monto,
+                             new { @class = "form-label" })
+
+                    @Html.TextBoxFor(
+                             m => m.Monto,
+                             new
+                             {
+                                 @class = "form-control",
+                                 type = "number",
+                                 min = Model.Minimo,
+                                 max = Model.Maximo,
+                                 step = "1",
+                                 required = "required",
+                                 placeholder = "Ejemplo: 10000",
+                                 aria_describedby = "recarga-ayuda"
+                             })
+
+                    @Html.ValidationMessageFor(
+                             m => m.Monto,
+                             "",
+                             new { @class = "text-danger" })
+                </div>
+
+                <p id="recarga-ayuda" class="text-secondary-ah mb-3">
+                    Puedes recargar entre
+                    @Model.Minimo.ToString("N0") y
+                    @Model.Maximo.ToString("N0") monedas por operación.
+                    La recarga es simulada: modifica tus monedas virtuales,
+                    sin realizar cobros de dinero real.
+                </p>
+
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <button type="submit" class="btn btn-primary">
+                        Confirmar recarga
+                    </button>
+
+                    <a href="@Url.Action("Index", "Billetera")"
+                       class="text-secondary-ah">
+                        Volver a mi billetera
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

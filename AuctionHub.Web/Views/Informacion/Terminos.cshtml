@@ -1,0 +1,108 @@
+﻿@{
+    ViewBag.Title = "Términos y condiciones";
+}
+
+<div class="row">
+    <div class="col-lg-8">
+
+        <h1>Términos y condiciones</h1>
+        <p class="text-secondary-ah">Última actualización: 16 de noviembre de 2026</p>
+
+        <section class="mt-4">
+            <h2 class="h4">1. Qué es AuctionHub</h2>
+            <p>
+                AuctionHub es una plataforma de demostración, sin fines comerciales,
+                que simula subastas de objetos virtuales de videojuegos.
+                No procesa pagos reales ni entrega objetos en ningún juego.
+            </p>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">2. Monedas virtuales</h2>
+            <p>
+                Todas las operaciones usan monedas, una moneda virtual interna que no
+                tiene valor real ni puede convertirse en dinero. No se puede retirar
+                ni transferir a otros usuarios, salvo como resultado de una venta.
+            </p>
+            <p>
+                Se obtienen únicamente mediante una recarga simulada, que no
+                cobra nada ni pide datos de pago.
+            </p>
+            <p>Las monedas son siempre números enteros.</p>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">3. Tu cuenta</h2>
+            <ul>
+                <li>Debes ser mayor de 18 años para registrarte. Al crear tu cuenta confirmas que lo eres.</li>
+                <li>El alias es único, tiene entre 3 y 30 caracteres (letras, números y guión bajo) y no se puede cambiar. Es el único dato que otros usuarios ven de ti.</li>
+                <li>El correo debe ser único.</li>
+                <li>La contraseña debe tener al menos 8 caracteres, con mayúscula, minúscula y número.</li>
+                <li>Tras 5 intentos fallidos de inicio de sesión, la cuenta se bloquea durante 10 minutos.</li>
+                <li>Eres responsable de lo que ocurra con tu cuenta.</li>
+                <li>Todos comienzan como Compradores. Para vender debes solicitarlo desde tu perfil y un administrador debe aprobarlo.</li>
+                <li>Si tu solicitud es rechazada, verás el motivo y podrás volver a solicitarlo.</li>
+            </ul>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">4. Los ítems</h2>
+            <p>
+                Los nombres de juegos e ítems (Counter-Strike 2, Dota 2, Team Fortress 2
+                y Rust) se usan solo para identificar los objetos dentro de la plataforma.
+                AuctionHub no está afiliada, patrocinada ni respaldada por sus desarrolladoras.
+            </p>
+            <p>
+                Solo un Vendedor aprobado puede registrar ítems y subastarlos, y deben
+                corresponder a los juegos disponibles en la plataforma.
+                Las imágenes deben ser JPG o PNG y pesar como máximo 2 MB.
+            </p>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">5. Subastas y pujas</h2>
+            <ul>
+                <li>Cada puja debe superar la anterior al menos por el incremento mínimo. La primera debe alcanzar el precio base.</li>
+                <li>Las pujas son públicas (se ven el monto y el alias) e irrevocables: no se pueden retirar ni modificar.</li>
+                <li>Al pujar, tus monedas quedan retenidas. Se liberan si alguien te supera o si la subasta termina sin que ganes.</li>
+                <li>El vendedor no puede pujar en su propia subasta, y quien ya lidera no puede volver a pujar.</li>
+                <li>La subasta cierra según la hora UTC del servidor, no la de tu dispositivo.</li>
+                <li>Si no hay pujas, o la mejor puja no alcanza el precio de reserva (que es oculto), la subasta queda desierta, se liberan las monedas retenidas y el ítem vuelve al inventario del vendedor.</li>
+                <li>El ganador paga exactamente el monto de su puja y el ítem pasa a su inventario.</li>
+                <li>El vendedor paga una comisión del 5 % del precio final, redondeada hacia arriba y de mínimo 1 moneda. La comisión es un ingreso de la plataforma y no se deposita en la billetera de ningún usuario.</li>
+                <li>El vendedor solo puede cancelar su subasta si todavía no tiene pujas.</li>
+            </ul>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">6. Conducta y moderación</h2>
+            <p>
+                Está prohibido publicar contenido ajeno a los videojuegos o que
+                infrinja estas reglas. Un administrador puede actuar así:
+            </p>
+            <ul>
+                <li>Suspender a un usuario: no podrá iniciar sesión, pujar ni publicar, pero su historial se conserva y sus subastas y pujas vigentes siguen su curso.</li>
+                <li>Bloquear una subasta activa, indicando el motivo: sale del catálogo, se liberan las monedas retenidas, el ítem vuelve a su vendedor, que podrá ver el motivo, y las pujas se conservan como historial.</li>
+            </ul>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">7. Datos personales</h2>
+            <p>
+                Solo tu alias es público. Tu correo, nombre completo y documento no se
+                muestran a otros usuarios. Únicamente un administrador puede verlos,
+                al revisar tu solicitud para ser vendedor. Nunca se muestran
+                datos personales de quienes pujan.
+            </p>
+        </section>
+
+        <section class="mt-4 mb-5">
+            <h2 class="h4">8. Cambios</h2>
+            <p>
+                Estos términos pueden modificarse sin previo aviso. Seguir usando la plataforma
+                implica aceptarlos.
+            </p>
+        </section>
+
+    </div>
+</div>

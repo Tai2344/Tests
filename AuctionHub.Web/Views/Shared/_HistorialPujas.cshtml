@@ -1,0 +1,34 @@
+﻿@model AuctionHub.Web.ViewModels.Catalogo.SubastaDetalleViewModel
+
+<div id="historial-pujas" class="card mt-4">
+    <div class="card-header d-flex justify-content-between">
+        <strong>Historial de pujas</strong>
+        <span id="historial-cantidad">
+            @Model.CantidadPujas pujas
+        </span>
+    </div>
+
+    <div id="historial-contenido" aria-live="polite">
+        @if (Model.HistorialPujas.Count == 0)
+        {
+            <p class="text-secondary-ah px-3 py-3 mb-0">
+                Todavía no hay pujas.
+            </p>
+        }
+        else
+        {
+            foreach (var puja in Model.HistorialPujas)
+            {
+                <div class="d-flex justify-content-between px-3 py-2 border-bottom">
+                    <span>@puja.UsuarioAlias</span>
+                    <span>
+                        @puja.Monto.ToString("N0")
+                        <small class="text-secondary-ah">
+                            @puja.FechaTexto
+                        </small>
+                    </span>
+                </div>
+            }
+        }
+    </div>
+</div>

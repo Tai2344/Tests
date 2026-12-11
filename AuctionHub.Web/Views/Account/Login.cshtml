@@ -1,0 +1,49 @@
+﻿@model AuctionHub.Web.ViewModels.Account.LoginViewModel
+@{
+    ViewBag.Title = "Iniciar sesión";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-5">
+        <div class="card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <span class="d-inline-flex align-items-center justify-content-center mb-3"
+                      style="width:48px;height:48px;background:var(--ah-accent);color:var(--ah-on-accent);font-weight:800;border-radius:6px;font-size:24px;">A</span>
+                <h1 class="h3 mb-2">Bienvenido a AuctionHub</h1>
+                <p class="text-secondary-ah mb-0">Inicia sesión para participar en las subastas.</p>
+            </div>
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                if (ViewData.ModelState.ContainsKey("") && ViewData.ModelState[""].Errors.Count > 0)
+                {
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                }
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Correo, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Correo, new { @class = "form-control", type = "email", placeholder = "correo@ejemplo.com", autocomplete = "email" })
+                    @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Contrasena, new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.Contrasena, new { @class = "form-control", placeholder = "Tu contraseña", autocomplete = "current-password" })
+                    @Html.ValidationMessageFor(m => m.Contrasena, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="form-check mb-4">
+                    @Html.CheckBoxFor(m => m.Recordarme, new { @class = "form-check-input" })
+                    @Html.LabelFor(m => m.Recordarme, new { @class = "form-check-label" })
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
+            }
+
+            <p class="text-center text-secondary-ah mt-4 mb-0">
+                ¿No tienes una cuenta?
+                @Html.ActionLink("Crear cuenta", "Registro", "Account")
+            </p>
+        </div>
+    </div>
+</div>

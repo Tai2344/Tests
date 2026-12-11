@@ -1,0 +1,91 @@
+﻿@{
+    ViewBag.Title = "Cómo funciona AuctionHub";
+}
+
+<div class="row">
+    <div class="col-lg-8">
+
+        <h1>Cómo funciona AuctionHub</h1>
+
+        <section class="mt-4">
+            <h2 class="h4">Subasta inglesa</h2>
+            <p>
+                Gana quien ofrece más. Cada puja debe superar a la anterior, todas son
+                visibles y, al llegar la fecha de cierre, gana la más alta.
+            </p>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">Paso a paso</h2>
+            <ol>
+                <li>Regístrate. Recibes el rol de Comprador y una billetera en 0.</li>
+                <li>Consigue monedas con la recarga simulada.</li>
+                <li>Explora el catálogo y filtra por juego, rareza o precio.</li>
+                <li>Entra al detalle de una subasta y ofrece al menos el precio actual más el incremento mínimo. Tus monedas quedan retenidas.</li>
+                <li>Sigue tus pujas en «Mis pujas».</li>
+                <li>Al llegar la fecha de cierre, gana la puja más alta.</li>
+                <li>El ganador recibe el ítem en su inventario y paga exactamente lo que ofertó. Si no ganas, tus monedas se liberan.</li>
+            </ol>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">Tus monedas: disponibles y retenidas</h2>
+            <p>
+                Si tienes 10.000 monedas disponibles y pujas 7.250, te quedan 2.750
+                disponibles y 7.250 retenidas.
+            </p>
+            <p>
+                Si alguien te supera, esas 7.250 monedas vuelven a estar disponibles
+                de inmediato. Si ganas, pasan al vendedor.
+            </p>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">Estados de tus pujas</h2>
+            <ul>
+                <li><strong>Liderando:</strong> tu puja es la más alta.</li>
+                <li><strong>Superado:</strong> alguien ofreció más.</li>
+                <li><strong>Ganada:</strong> la subasta cerró a tu favor.</li>
+                <li><strong>Perdida:</strong> la subasta cerró y no ganaste.</li>
+            </ul>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">¿Quieres vender?</h2>
+            <ol>
+                <li>Solicita ser Vendedor desde tu perfil, con tu alias y tus datos de contacto completos.</li>
+                <li>Un administrador revisa tu solicitud. Si la rechaza, verás el motivo y podrás volver a solicitarlo.</li>
+                <li>Una vez aprobada, registra tu ítem con imagen y atributos.</li>
+                <li>Crea la subasta: precio base, incremento mínimo, precio de reserva opcional y fecha de cierre, entre 5 minutos y 7 días desde la publicación.</li>
+                <li>Si se vende, recibes el precio final menos la comisión del 5 %. Por ejemplo, una venta de 10.000 monedas te deja 9.500.</li>
+            </ol>
+        </section>
+
+        <section class="mt-4">
+            <h2 class="h4">Preguntas frecuentes</h2>
+
+            <h3 class="h6 mt-3">¿Puedo cambiar mis monedas por dinero?</h3>
+            <p>No. Las monedas no tienen valor real.</p>
+
+            <h3 class="h6 mt-3">¿Puedo retirar una puja?</h3>
+            <p>No. Las pujas son irrevocables.</p>
+
+            <h3 class="h6 mt-3">¿Qué pasa si nadie puja?</h3>
+            <p>La subasta queda desierta y el ítem vuelve a su vendedor.</p>
+
+            <h3 class="h6 mt-3">¿Qué es el precio de reserva?</h3>
+            <p>
+                Es un monto oculto bajo el cual el vendedor no está obligado a vender.
+                Solo verás una etiqueta que indica que existe.
+            </p>
+
+            <h3 class="h6 mt-3">¿Quién ve mis datos?</h3>
+            <p>Solo tu alias es público.</p>
+        </section>
+
+        <p class="mt-4 mb-5">
+            <a class="btn btn-primary" href="@Url.Action("Index", "Catalogo")">Explorar el catálogo</a>
+        </p>
+
+    </div>
+</div>

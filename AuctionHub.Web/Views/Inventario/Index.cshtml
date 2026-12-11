@@ -1,0 +1,76 @@
+﻿@model AuctionHub.Web.ViewModels.Inventario.InventarioViewModel
+@using AuctionHub.Web.ViewModels.Shared
+
+@{
+    ViewBag.Title = "Mi Inventario";
+}
+
+<h1 class="h3 mb-1">Mi Inventario</h1>
+<p class="text-secondary-ah mb-4">Consulta los ítems que tienes en tu colección.</p>
+
+@if (!Model.EsVendedor)
+{
+    <p class="surface p-3 mb-4">
+        Solo los vendedores pueden crear subastas. Solicita el rol desde tu
+        <a href="@Url.Action("Index", "Perfil")">perfil</a>.
+    </p>
+}
+
+@if (Model.Items.Count == 0)
+{
+    @Html.Partial("~/Views/Shared/_EmptyState.cshtml", new EmptyStateViewModel
+    {
+        Titulo = "Tu inventario está vacío",
+        Descripcion = "Aquí aparecerán los ítems de tu colección.",
+        TextoBoton = "Explorar catálogo",
+        UrlBoton = Url.Action("Index", "Catalogo")
+    })
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var item in Model.Items)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="p-2">
+                        @Html.Partial("~/Views/Shared/_RarityBadge.cshtml",
+                            new RarityBadgeViewModel { Rareza = item.Rareza })
+                    </div>
+
+                    @if (string.IsNullOrEmpty(item.ImagenRuta))
+                    {
+                        <div class="ah-img-placeholder">[imagen]</div>
+                    }
+                    else
+                    {
+                        <img src="@Url.Content(item.ImagenRuta)" alt="@item.Nombre" class="w-100" />
+                    }
+
+                <div class="card-body">
+                    <div class="text-secondary-ah">@item.NombreJuego</div>
+                    <h2 class="h6 mt-1">@item.Nombre</h2>
+
+                    @Html.Partial("~/Views/Shared/_StateBadge.cshtml",
+                        new StateBadgeViewModel { Estado = item.EstadoItem })
+
+                    @if (item.MostrarAccionCrearSubasta)
+                    {
+                        <a class="btn btn-primary w-100 mt-3"
+                           href="@Url.Action("Crear", "Subastas", new { itemId = item.Id })">
+                            Crear subasta
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-primary w-100 mt-3" disabled
+                                title="@(Model.EsVendedor ? "Solo los ítems en inventario pueden subastarse." : "Solo los vendedores pueden crear subastas.")">
+                            Crear subasta
+                        </button>
+                    }
+                </div>
+                </div>
+            </div>
+        }
+    </div>
+}

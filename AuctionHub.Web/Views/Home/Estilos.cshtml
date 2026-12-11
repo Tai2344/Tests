@@ -1,0 +1,122 @@
+﻿@using AuctionHub.Web.ViewModels.Shared
+@using AuctionHub.Web.ViewModels.Catalogo
+@using AuctionHub.Web.ViewModels.Items
+@using AuctionHub.Web.ViewModels.Shared
+@{
+    ViewBag.Title = "Guía de estilos";
+}
+
+<h1>Guía de estilos — AuctionHub</h1>
+<p class="text-secondary-ah">Marcado de referencia para copiar. No modificar los colores ni los radios definidos en Site.css.</p>
+
+<section class="mt-5">
+    <h2 class="h4">Botones</h2>
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary">Botón principal</button>
+        <button class="btn btn-secondary">Botón secundario</button>
+        <button class="btn btn-primary" disabled>Deshabilitado</button>
+    </div>
+</section>
+
+<section class="mt-5">
+    <h2 class="h4">Rarezas</h2>
+    <div class="d-flex gap-2">
+        @Html.Partial("_RarityBadge", new RarityBadgeViewModel { Rareza = "Común" })
+        @Html.Partial("_RarityBadge", new RarityBadgeViewModel { Rareza = "Rara" })
+        @Html.Partial("_RarityBadge", new RarityBadgeViewModel { Rareza = "Épica" })
+        @Html.Partial("_RarityBadge", new RarityBadgeViewModel { Rareza = "Legendaria" })
+    </div>
+</section>
+
+<section class="mt-5">
+    <h2 class="h4">Estados de subasta</h2>
+    <div class="d-flex gap-2 flex-wrap">
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Borrador" })
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Activa" })
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "En cierre" })
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Adjudicada" })
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Desierta" })
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Cancelada" })
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Bloqueada" })
+    </div>
+</section>
+
+<section class="mt-5">
+    <h2 class="h4">Estados de participación (Mis Pujas)</h2>
+    <div class="d-flex gap-2 flex-wrap">
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Liderando" })
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Superado" })
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Ganada" })
+        @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = "Perdida" })
+    </div>
+</section>
+
+<section class="mt-5">
+    <h2 class="h4">Monedas</h2>
+    <div class="d-flex gap-4">
+        @Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = 45000 })
+        @Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = 27500, MostrarSigno = true })
+        @Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = -5000, MostrarSigno = true })
+    </div>
+</section>
+
+<section class="mt-5">
+    <h2 class="h4">Cards</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col">
+            @Html.Partial("_ItemCard", new ItemCardViewModel
+            {
+                Id = 1,
+                Nombre = "Dragonclaw Hook",
+                NombreJuego = "Dota 2",
+                Rareza = "Legendaria",
+                ImagenRuta = null,
+                EstadoItem = "En inventario",
+                MostrarAccionCrearSubasta = true
+            })
+        </div>
+        <div class="col">
+            @Html.Partial("_AuctionCard", new SubastaCardViewModel
+            {
+                Id = 1,
+                NombreItem = "Unusual Team Captain",
+                NombreJuego = "Team Fortress 2",
+                Rareza = "Legendaria",
+                ImagenRuta = null,
+                PrecioActual = 3500,
+                CantidadPujas = 2,
+                TiempoRestanteTexto = "6d 22h 31m"
+            })
+        </div>
+    </div>
+</section>
+
+<section class="mt-5">
+    <h2 class="h4">Tabla</h2>
+    <table class="table">
+        <thead>
+            <tr><th>Tipo</th><th>Descripción</th><th class="text-end">Cantidad</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Recarga</td>
+                <td>Recarga simulada</td>
+                <td class="text-end">@Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = 5000, MostrarSigno = true })</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="mt-5">
+    <h2 class="h4">Formulario</h2>
+    <div class="row g-2" style="max-width: 420px;">
+        <div class="col-12">
+            <input class="form-control" placeholder="Nombre del ítem" />
+        </div>
+        <div class="col-12">
+            <select class="form-select">
+                <option>Seleccionar juego</option>
+            </select>
+        </div>
+    </div>
+</section>

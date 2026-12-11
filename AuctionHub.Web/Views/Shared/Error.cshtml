@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "Error";
+}
+
+<div class="container py-5 text-center">
+    <h1 class="h3 text-danger">Ocurrió un error</h1>
+
+    <p class="text-secondary-ah">
+        No fue posible completar la operación.
+        Si el problema continúa, inténtalo más tarde.
+    </p>
+
+    <a href="@Url.Action("Index", "Home")"
+       class="btn btn-primary">
+        Volver al inicio
+    </a>
+</div>

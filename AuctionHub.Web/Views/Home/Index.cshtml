@@ -1,0 +1,30 @@
+﻿@model AuctionHub.Web.ViewModels.Home.HomeViewModel
+@{
+    ViewBag.Title = "Inicio";
+}
+
+<section class="py-4">
+    <h1 class="mb-2">Subastas de ítems de videojuegos</h1>
+    <p class="text-secondary-ah">Puja con tus monedas virtuales por skins, armas y objetos coleccionables.</p>
+    <a href="@Url.Action("Index", "Catalogo")" class="btn btn-primary">Explorar catálogo</a>
+</section>
+
+<section class="py-4">
+    <h2 class="h4 mb-3">Subastas destacadas</h2>
+
+    @if (Model.Destacadas.Count == 0)
+    {
+        <p class="text-secondary-ah">Por ahora no hay subastas activas.</p>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var card in Model.Destacadas)
+            {
+                <div class="col-md-4">
+                    @Html.Partial("_AuctionCard", card)
+                </div>
+            }
+        </div>
+    }
+</section>

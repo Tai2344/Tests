@@ -1,0 +1,17 @@
+﻿@{
+    ViewBag.Title = "Error del servidor";
+}
+
+<div class="container py-5 text-center">
+    <h1 class="display-4 text-danger">500</h1>
+    <h2 class="h3">Error interno del servidor</h2>
+    <p class="text-secondary-ah">
+        Ocurrió un problema al procesar tu solicitud.
+        Inténtalo nuevamente más tarde.
+    </p>
+
+    <a href="@Url.Action("Index", "Home")"
+       class="btn btn-primary">
+        Volver al inicio
+    </a>
+</div>

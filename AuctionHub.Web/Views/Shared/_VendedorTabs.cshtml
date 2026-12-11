@@ -1,0 +1,16 @@
+﻿@{
+    var controlador = ViewContext.RouteData.Values["controller"]?.ToString();
+    var accion = ViewContext.RouteData.Values["action"]?.ToString();
+    var esItems = controlador == "Items" || (controlador == "Subastas" && accion == "Crear");
+    var esMisSubastas = (controlador == "Vendedor" && accion == "MisSubastas") || (controlador == "Subastas" && accion == "Editar");
+
+
+
+    var esMisVentas = controlador == "Vendedor" && accion == "MisVentas";
+}
+
+<nav class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn @(esItems ? "btn-primary" : "btn-outline-secondary")" href="@Url.Action("Index", "Items")">Mis ítems</a>
+    <a class="btn @(esMisSubastas ? "btn-primary" : "btn-outline-secondary")" href="@Url.Action("MisSubastas", "Vendedor")">Mis subastas</a>
+    <a class="btn @(esMisVentas ? "btn-primary" : "btn-outline-secondary")" href="@Url.Action("MisVentas", "Vendedor")">Mis ventas</a>
+</nav>

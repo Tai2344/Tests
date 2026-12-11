@@ -1,0 +1,81 @@
+﻿@model AuctionHub.Web.ViewModels.Perfil.PerfilViewModel
+@{
+    ViewBag.Title = "Mi perfil";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Mi perfil</h1>
+        <p class="text-secondary-ah mb-0">Consulta tu información y el estado de tu cuenta.</p>
+    </div>
+    @if (!Model.EsVendedor && !Model.EsAdministrador)
+    {
+        @Html.ActionLink("Solicitar ser vendedor", "SolicitarVendedor", "Perfil", null, new { @class = "btn btn-primary" })
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-12 col-lg-4">
+        <div class="card p-4 h-100">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="d-flex align-items-center justify-content-center rounded"
+                     style="width:54px;height:54px;background:var(--ah-accent);color:var(--ah-on-accent);font-size:22px;font-weight:700;">
+                    @(String.IsNullOrWhiteSpace(Model.Alias) ? "U" : Model.Alias.Substring(0, 1).ToUpper())
+                </div>
+                <div>
+                    <h2 class="h5 mb-1">@Model.Alias</h2>
+                    <span class="text-secondary-ah small">Cuenta AuctionHub</span>
+                </div>
+            </div>
+            <hr />
+            <p class="mb-2"><strong>Rol:</strong>
+                @if (Model.EsAdministrador) { <span>Administrador</span> }
+                else if (Model.EsVendedor) { <span>Comprador y Vendedor</span> }
+                else { <span>Comprador</span> }
+            </p>
+            <p class="mb-0"><strong>Estado:</strong> <span class="text-success">Activo</span></p>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-8">
+        <div class="card p-4 h-100">
+            <h2 class="h5 mb-3">Información personal</h2>
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <small class="text-secondary-ah d-block">Alias público</small>
+                    <span>@Model.Alias</span>
+                </div>
+                <div class="col-12 col-md-6">
+                    <small class="text-secondary-ah d-block">Correo electrónico</small>
+                    <span>@(String.IsNullOrWhiteSpace(Model.Correo) ? "No disponible" : Model.Correo)</span>
+                </div>
+                <div class="col-12 col-md-6">
+                    <small class="text-secondary-ah d-block">Fecha de registro</small>
+                    <span>@Model.FechaRegistroUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+                <div class="col-12 col-md-6">
+                    <small class="text-secondary-ah d-block">Documento</small>
+                    <span>@(String.IsNullOrWhiteSpace(Model.Documento) ? "No disponible" : Model.Documento)</span>
+                </div>
+            </div>
+            <hr />
+            <h2 class="h5 mb-2">Solicitud de vendedor</h2>
+            @if (Model.EsVendedor)
+            {
+                <p class="mb-0">Tu cuenta ya tiene habilitado el rol de Vendedor.</p>
+            }
+            else if (!Model.EsAdministrador)
+            {
+                <p class="text-secondary-ah mb-0">Estado: @Model.EstadoSolicitud. Puedes solicitar la habilitación como vendedor desde esta sección.</p>
+                if (Model.EstadoSolicitud == "Rechazada" && !string.IsNullOrEmpty(Model.MotivoRechazo))
+                {
+                    <p class="mt-2 mb-0" style="color:var(--ah-danger);"><strong>Motivo del rechazo:</strong> @Model.MotivoRechazo</p>
+                }
+            }
+            else
+            {
+                <p class="text-secondary-ah mb-0">Las solicitudes de vendedor se revisan desde el panel de administración.</p>
+            }
+        </div>
+    </div>
+</div>

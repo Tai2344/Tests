@@ -1,0 +1,179 @@
+﻿@model AuctionHub.Web.ViewModels.Items.ItemFormViewModel
+@using System.Web.Mvc
+
+@{
+    ViewBag.Title = "Registrar Ítem";
+    var atributos = Model.Atributos != null && Model.Atributos.Any()
+        ? Model.Atributos
+        : new List<AuctionHub.Web.ViewModels.Items.AtributoItemFormViewModel>
+        {
+            new AuctionHub.Web.ViewModels.Items.AtributoItemFormViewModel()
+        };
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <div class="mb-4">
+            <h1 class="h3 mb-2">Registrar ítem</h1>
+            <p class="text-secondary-ah mb-0">Completa los datos del ítem. Quedará guardado en tu inventario y podrás publicarlo en una subasta desde Mis ítems.</p>
+        </div>
+
+        <div class="card p-4 p-md-5">
+            @using (Html.BeginForm("Crear", "Items", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                if (ViewData.ModelState.ContainsKey("") && ViewData.ModelState[""].Errors.Count > 0)
+                {
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                }
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Nombre, htmlAttributes: new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control", maxlength = "100", placeholder = "Ej: AWP | Dragon Lore (Factory New)" })
+                @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.IdJuego, htmlAttributes: new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.IdJuego, Model.JuegosDisponibles ?? new List<SelectListItem>(), "Seleccione un juego", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.IdJuego, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="col-md-6">
+                    @Html.LabelFor(m => m.Rareza, htmlAttributes: new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.Rareza, Model.RarezasDisponibles ?? new List<SelectListItem>(), "Seleccione una rareza", new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.Rareza, "", new { @class = "text-danger small" })
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    @Html.LabelFor(m => m.Descripcion, htmlAttributes: new { @class = "form-label mb-1" })
+                    <small id="contador-descripcion" class="text-muted-ah">0 / 500</small>
+                </div>
+                @Html.TextAreaFor(m => m.Descripcion, new { @class = "form-control", rows = 4, maxlength = "500", placeholder = "Describe detalles relevantes del ítem (máximo 500 caracteres)." })
+                @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger small" })
+            </div>
+
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label class="form-label mb-0">Atributos del ítem</label>
+                    <button type="button" id="btn-agregar-atributo" class="btn btn-sm btn-outline-secondary">+ Agregar atributo</button>
+                </div>
+                <small class="text-secondary-ah d-block mb-2">Opcional. Agrega pares clave-valor como Clase, Desgaste, Calidad o Edición.</small>
+
+                <div id="contenedor-atributos" class="d-flex flex-column gap-2">
+                    @for (int i = 0; i < atributos.Count; i++)
+                    {
+                        <div class="row g-2 align-items-center fila-atributo">
+                            <div class="col-sm-5">
+                                <input type="text"
+                                       name="Atributos[@i].Clave"
+                                       value="@atributos[i].Clave"
+                                       maxlength="50"
+                                       class="form-control campo-clave"
+                                       placeholder="Atributo (ej: Calidad)" />
+                            </div>
+                            <div class="col-sm-5">
+                                <input type="text"
+                                       name="Atributos[@i].Valor"
+                                       value="@atributos[i].Valor"
+                                       maxlength="200"
+                                       class="form-control campo-valor"
+                                       placeholder="Valor (ej: Vintage)" />
+                            </div>
+                            <div class="col-sm-2 d-grid">
+                                <button type="button" class="btn btn-outline-secondary btn-quitar-atributo">Quitar</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                @Html.ValidationMessage("Atributos", "", new { @class = "text-danger small d-block mt-1" })
+            </div>
+
+            <div class="mb-4">
+                @Html.LabelFor(m => m.ImagenArchivo, htmlAttributes: new { @class = "form-label" })
+                <input type="file" name="ImagenArchivo" id="ImagenArchivo" class="form-control" accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
+                <small class="text-secondary-ah d-block mt-1">JPG o PNG, máx. 2 MB. Se valida el tipo real del archivo.</small>
+                @Html.ValidationMessageFor(m => m.ImagenArchivo, "", new { @class = "text-danger small d-block" })
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary">Guardar ítem</button>
+                @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-outline-secondary" })
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        (function () {
+            var descripcion = document.getElementById("Descripcion");
+            var contador = document.getElementById("contador-descripcion");
+
+            function actualizarContador() {
+                if (descripcion && contador) {
+                    contador.textContent = (descripcion.value || "").length + " / 500";
+                }
+            }
+
+            if (descripcion) {
+                descripcion.addEventListener("input", actualizarContador);
+                actualizarContador();
+            }
+
+            var contenedor = document.getElementById("contenedor-atributos");
+            var btnAgregar = document.getElementById("btn-agregar-atributo");
+
+            function reindexarAtributos() {
+                var filas = contenedor.querySelectorAll(".fila-atributo");
+                for (var i = 0; i < filas.length; i++) {
+                    var clave = filas[i].querySelector(".campo-clave");
+                    var valor = filas[i].querySelector(".campo-valor");
+                    if (clave) clave.name = "Atributos[" + i + "].Clave";
+                    if (valor) valor.name = "Atributos[" + i + "].Valor";
+                }
+            }
+
+            function crearFilaAtributo() {
+                var fila = document.createElement("div");
+                fila.className = "row g-2 align-items-center fila-atributo";
+                fila.innerHTML =
+                    '<div class="col-sm-5">' +
+                    '<input type="text" maxlength="50" class="form-control campo-clave" placeholder="Atributo (ej: Calidad)" />' +
+                    '</div>' +
+                    '<div class="col-sm-5">' +
+                    '<input type="text" maxlength="200" class="form-control campo-valor" placeholder="Valor (ej: Vintage)" />' +
+                    '</div>' +
+                    '<div class="col-sm-2 d-grid">' +
+                    '<button type="button" class="btn btn-outline-secondary btn-quitar-atributo">Quitar</button>' +
+                    '</div>';
+                return fila;
+            }
+
+            if (btnAgregar && contenedor) {
+                btnAgregar.addEventListener("click", function () {
+                    contenedor.appendChild(crearFilaAtributo());
+                    reindexarAtributos();
+                });
+
+                contenedor.addEventListener("click", function (e) {
+                    if (e.target && e.target.classList.contains("btn-quitar-atributo")) {
+                        var filas = contenedor.querySelectorAll(".fila-atributo");
+                        var filaActual = e.target.closest(".fila-atributo");
+                        if (filas.length > 1) {
+                            filaActual.remove();
+                            reindexarAtributos();
+                        } else {
+                            filaActual.querySelector(".campo-clave").value = "";
+                            filaActual.querySelector(".campo-valor").value = "";
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+    }

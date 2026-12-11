@@ -1,0 +1,88 @@
+﻿@model AuctionHub.Web.ViewModels.Vendedor.MisVentasViewModel
+@using AuctionHub.Web.ViewModels.Shared
+@{
+    ViewBag.Title = "Mis ventas";
+}
+
+@Html.Partial("_VendedorTabs")
+
+<div class="mb-3">
+    <h1 class="h3 mb-1">Mis ventas</h1>
+    <p class="text-secondary-ah mb-0">Resultado de tus subastas adjudicadas.</p>
+</div>
+
+@if (Model.Ventas.Count == 0)
+{
+    @Html.Partial("_EmptyState", new EmptyStateViewModel
+    {
+        Titulo = "Aún no tienes ventas",
+        Descripcion = "Cuando una de tus subastas se adjudique, aparecerá aquí.",
+        TextoBoton = "Ver mis subastas",
+        UrlBoton = Url.Action("MisSubastas", "Vendedor")
+    })
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-4">
+            <div class="surface p-3 h-100">
+                <span class="text-secondary-ah d-block" style="font-size:12px;">Ventas realizadas</span>
+                <strong class="h4 mb-0">@Model.Ventas.Count</strong>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="surface p-3 h-100">
+                <span class="text-secondary-ah d-block" style="font-size:12px;">Comisiones pagadas</span>
+                @Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = Model.TotalComisiones })
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="surface p-3 h-100">
+                <span class="text-secondary-ah d-block" style="font-size:12px;">Total neto recibido</span>
+                @Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = Model.TotalNeto })
+            </div>
+        </div>
+    </div>
+
+    <div class="surface">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Ítem</th>
+                        <th>Comprador</th>
+                        <th>Fecha</th>
+                        <th class="text-end">Precio final</th>
+                        <th class="text-end">Comisión</th>
+                        <th class="text-end">Neto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var v in Model.Ventas)
+                    {
+                        <tr>
+                            <td>
+                                <a href="@Url.Action("Detalle", "Catalogo", new { id = v.IdSubasta })" class="text-decoration-none text-reset">
+                                    <strong class="d-block">@v.NombreItem</strong>
+                                </a>
+                                <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
+                                    <span class="text-secondary-ah" style="font-size:12px;">@v.NombreJuego</span>
+                                    @Html.Partial("_RarityBadge", new RarityBadgeViewModel { Rareza = v.Rareza })
+                                </div>
+                            </td>
+                            <td>@v.CompradorAlias</td>
+                            <td class="text-secondary-ah">@v.FechaTexto</td>
+                            <td class="text-end">@Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = v.PrecioFinal })</td>
+                            <td class="text-end">@Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = -v.Comision, MostrarSigno = true })</td>
+                            <td class="text-end">@Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = v.MontoNeto, MostrarSigno = true })</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="text-secondary-ah mt-3 mb-0" style="font-size:12px;">
+        La comisión es el 5 % del precio final, redondeada hacia arriba, con un mínimo de 1 moneda.
+    </p>
+}

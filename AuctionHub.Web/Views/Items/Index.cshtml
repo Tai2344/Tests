@@ -1,0 +1,128 @@
+﻿@model IEnumerable<AuctionHub.Web.ViewModels.Items.ItemViewModel>
+@using AuctionHub.Web.ViewModels.Shared
+
+@{
+    ViewBag.Title = "Mis Ítems";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Mis ítems</h1>
+        <p class="text-secondary-ah mb-0">Registra y edita tus ítems. Desde aquí también puedes publicarlos en una subasta.</p>
+    </div>
+    @Html.ActionLink("Registrar ítem", "Crear", null, new { @class = "btn btn-primary" })
+</div>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Exito"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (Model == null || !Model.Any())
+{
+    @Html.Partial("_EmptyState", new EmptyStateViewModel
+    {
+        Titulo = "No hay ítems",
+        Descripcion = "No tienes ítems registrados en este momento.",
+        TextoBoton = "Registrar primer ítem",
+        UrlBoton = Url.Action("Crear", "Items")
+    })
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 overflow-hidden">
+                    @if (string.IsNullOrEmpty(item.ImagenRuta))
+                    {
+                        <div class="ah-img-placeholder" style="height: 200px;">Sin imagen</div>
+                    }
+                    else
+                    {
+                        <img src="@item.ImagenRuta" alt="@item.Nombre" class="w-100" style="height: 200px; object-fit: cover;" />
+                    }
+
+                    <div class="card-body d-flex flex-column">
+                        <div class="text-secondary-ah small">@item.JuegoNombre</div>
+                        <h2 class="h6 mt-1 mb-2">@item.Nombre</h2>
+
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            @Html.Partial("_RarityBadge", new RarityBadgeViewModel { Rareza = item.Rareza })
+                            @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = item.Estado })
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(item.Descripcion))
+                        {
+                            <p class="text-secondary-ah small mb-3">
+                                @(item.Descripcion.Length > 140 ? item.Descripcion.Substring(0, 140) + "…" : item.Descripcion)
+                            </p>
+                        }
+
+                        @if (item.Atributos != null && item.Atributos.Any())
+                        {
+                            <div class="mb-3">
+                                <div class="d-flex flex-wrap gap-1">
+                                    @foreach (var atributo in item.Atributos)
+                                    {
+                                        <span class="surface px-2 py-1" style="font-size: 12px;">
+                                            <span class="text-secondary-ah">@atributo.Clave:</span> @atributo.Valor
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        <div class="d-flex flex-wrap gap-2 mt-auto pt-2">
+                            @if (item.PuedeEditar)
+                            {
+                                @Html.ActionLink("Editar", "Editar", new { id = item.IdItem }, new { @class = "btn btn-sm btn-outline-secondary" })
+                                <a class="btn btn-sm btn-primary"
+                                   href="@Url.Action("Crear", "Subastas", new { itemId = item.IdItem })">Crear subasta</a>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-secondary" disabled
+                                        title="Solo se pueden editar ítems en inventario.">
+                                    Editar
+                                </button>
+                                <button type="button" class="btn btn-sm btn-primary" disabled
+                                        title="Solo los ítems en inventario pueden subastarse.">
+                                    Crear subasta
+                                </button>
+                            }
+
+                            @if (item.PuedeEliminar)
+                            {
+                                using (Html.BeginForm("Eliminar", "Items", new { id = item.IdItem }, FormMethod.Post, new { @class = "d-inline", onsubmit = "return confirm('¿Seguro que deseas eliminar este ítem?');" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                }
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-danger" disabled
+                                        title="Solo se pueden eliminar ítems en inventario sin subastas asociadas.">
+                                    Eliminar
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,59 @@
+﻿@model AuctionHub.Web.ViewModels.Pujas.MisPujasViewModel
+@using System.Globalization
+@using AuctionHub.Web.ViewModels.Shared
+
+@{
+    ViewBag.Title = "Mis Pujas";
+    var formato = CultureInfo.GetCultureInfo("es-ES");
+}
+
+<h1 class="h3 mb-1">Mis Pujas</h1>
+<p class="text-secondary-ah mb-4">
+    Consulta tus ofertas y su estado en cada subasta.
+</p>
+
+@if (Model.Pujas.Count == 0)
+{
+    @Html.Partial("_EmptyState", new EmptyStateViewModel
+    {
+        Titulo = "Todavía no tienes pujas",
+        Descripcion = "Explora el catálogo para encontrar una subasta.",
+        TextoBoton = "Explorar catálogo",
+        UrlBoton = Url.Action("Index", "Catalogo")
+    })
+}
+else
+{
+    <div class="surface">
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Ítem</th>
+                        <th scope="col" class="text-end">Mi oferta</th>
+                        <th scope="col" class="text-end">Precio actual</th>
+                        <th scope="col">Cierre</th>
+                        <th scope="col">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var puja in Model.Pujas)
+                    {
+                        <tr>
+                            <td>@Html.ActionLink(puja.NombreItem, "Detalle", "Catalogo", new { id = puja.SubastaId }, null)</td>
+                            <td class="text-end">@puja.Monto.ToString("N0", formato) monedas</td>
+                            <td class="text-end">@puja.PrecioActual.ToString("N0", formato) monedas</td>
+                            <td>@puja.FechaCierreTexto</td>
+                            <td>
+                                @Html.Partial("_StateBadge", new StateBadgeViewModel
+                                {
+                                    Estado = puja.Estado
+                                })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

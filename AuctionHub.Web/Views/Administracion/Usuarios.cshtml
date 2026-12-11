@@ -1,0 +1,132 @@
+﻿@model AuctionHub.Web.ViewModels.Administracion.UsuariosViewModel
+@using AuctionHub.Web.ViewModels.Shared
+@{
+    ViewBag.Title = "Usuarios";
+}
+
+@section styles {
+    <style>
+        .user-row-admin {
+            opacity: .75;
+        }
+    </style>
+}
+
+@Html.Partial("_AdministracionMenu")
+
+<div class="mb-3">
+    <h1 class="h3 mb-1">Usuarios</h1>
+    <p class="text-secondary-ah mb-0">Consulta, suspende o reactiva cuentas de la plataforma.</p>
+</div>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Exito"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+<form method="get" action="@Url.Action("Usuarios", "Administracion")" class="d-flex flex-wrap gap-2 mb-3">
+    @if (!string.IsNullOrEmpty(Model.EstadoSeleccionado))
+    {
+        <input type="hidden" name="estado" value="@Model.EstadoSeleccionado" />
+    }
+    <input type="text" name="q" value="@Model.Busqueda" class="form-control" style="max-width:260px;"
+           placeholder="Buscar por alias..." />
+    <button type="submit" class="btn btn-outline-secondary btn-sm">Buscar</button>
+</form>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a href="@Url.Action("Usuarios", "Administracion", new { q = Model.Busqueda })"
+       class="btn btn-sm @(string.IsNullOrEmpty(Model.EstadoSeleccionado) ? "btn-primary" : "btn-outline-secondary")">Todos</a>
+    <a href="@Url.Action("Usuarios", "Administracion", new { q = Model.Busqueda, estado = "Activo" })"
+       class="btn btn-sm @(Model.EstadoSeleccionado == "Activo" ? "btn-primary" : "btn-outline-secondary")">Activos</a>
+    <a href="@Url.Action("Usuarios", "Administracion", new { q = Model.Busqueda, estado = "Suspendido" })"
+       class="btn btn-sm @(Model.EstadoSeleccionado == "Suspendido" ? "btn-primary" : "btn-outline-secondary")">Suspendidos</a>
+</div>
+
+@if (Model.Usuarios.Count == 0)
+{
+    @Html.Partial("_EmptyState", new EmptyStateViewModel
+    {
+        Titulo = "No hay usuarios",
+        Descripcion = "No se encontraron usuarios con este filtro.",
+        TextoBoton = "Ver todos",
+        UrlBoton = Url.Action("Usuarios", "Administracion")
+    })
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Alias</th>
+                    <th>Correo</th>
+                    <th>Roles</th>
+                    <th>Estado</th>
+                    <th>Registro</th>
+                    <th>Subastas</th>
+                    <th>Pujas</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model.Usuarios)
+                {
+                    <tr class="@(u.EsAdministrador ? "user-row-admin" : "")">
+                        <td>@u.Alias</td>
+                        <td>@u.Correo</td>
+                        <td>@u.Roles</td>
+                        <td>
+                            @if (u.Estado == "Suspendido")
+                            {
+                                <span class="state-badge state-bloqueada">Suspendido</span>
+                            }
+                            else
+                            {
+                                <span class="state-badge state-activa">Activo</span>
+                            }
+                        </td>
+                        <td>@u.FechaRegistroTexto</td>
+                        <td>@u.SubastasVigentes</td>
+                        <td>@u.PujasVigentes</td>
+                        <td class="text-end">
+                            @if (u.EsAdministrador)
+                            {
+                                <span class="text-secondary-ah" style="font-size:12px;">Administrador</span>
+                            }
+                            else if (u.Estado == "Suspendido")
+                            {
+                                using (Html.BeginForm("Reactivar", "Administracion", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("id", u.Id)
+                                    <button type="submit" class="btn btn-sm btn-primary">Reactivar</button>
+                                }
+                            }
+                            else
+                            {
+                                using (Html.BeginForm("Suspender", "Administracion", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("id", u.Id)
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Suspender</button>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,21 @@
+﻿@model AuctionHub.Web.ViewModels.Shared.StateBadgeViewModel
+
+@{
+    string css;
+    if (Model.Estado == "Borrador") { css = "state-borrador"; }
+    else if (Model.Estado == "Activa") { css = "state-activa"; }
+    else if (Model.Estado == "En cierre") { css = "state-encierre"; }
+    else if (Model.Estado == "Adjudicada") { css = "state-adjudicada"; }
+    else if (Model.Estado == "Desierta") { css = "state-desierta"; }
+    else if (Model.Estado == "Cancelada") { css = "state-cancelada"; }
+    else if (Model.Estado == "Bloqueada") { css = "state-bloqueada"; }
+    else if (Model.Estado == "Liderando") { css = "state-liderando"; }
+    else if (Model.Estado == "Superado") { css = "state-superado"; }
+    else if (Model.Estado == "Ganada") { css = "state-ganada"; }
+    else if (Model.Estado == "Perdida") { css = "state-perdida"; }
+    else if (Model.Estado == "En inventario") { css = "state-eninventario"; }
+    else if (Model.Estado == "En subasta") { css = "state-ensubasta"; }
+    else if (Model.Estado == "Vendido") { css = "state-vendido"; }
+    else { css = "state-borrador"; }
+}
+<span class="state-badge @css">@Model.Estado</span>

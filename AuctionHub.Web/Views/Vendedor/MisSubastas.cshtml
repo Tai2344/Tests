@@ -1,0 +1,154 @@
+﻿@model AuctionHub.Web.ViewModels.Vendedor.MisSubastasViewModel
+@using AuctionHub.Web.ViewModels.Shared
+@{
+    ViewBag.Title = "Mis subastas";
+}
+
+@Html.Partial("_VendedorTabs")
+
+<div class="mb-3">
+    <h1 class="h3 mb-1">Mis subastas</h1>
+    <p class="text-secondary-ah mb-0">
+        Consulta el estado y administra todas tus subastas.
+    </p>
+</div>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Exito"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a href="@Url.Action("MisSubastas", "Vendedor")"
+       class="btn btn-sm @(string.IsNullOrEmpty(Model.EstadoSeleccionado) ? "btn-primary" : "btn-outline-secondary")">Todas</a>
+    @foreach (var estado in Model.Estados)
+    {
+        <a href="@Url.Action("MisSubastas", "Vendedor", new { estado = estado })"
+           class="btn btn-sm @(estado == Model.EstadoSeleccionado ? "btn-primary" : "btn-outline-secondary")">@estado</a>
+    }
+</div>
+
+@if (Model.Subastas.Count == 0)
+{
+    @Html.Partial("_EmptyState", new EmptyStateViewModel
+    {
+        Titulo = "No tienes subastas en este estado",
+        Descripcion = "Crea una subasta con alguno de tus ítems o cambia el filtro.",
+        TextoBoton = "Ir a mis ítems",
+        UrlBoton = Url.Action("Index", "Items")
+    })
+}
+else
+{
+    <div class="surface">
+        <div class="table-responsive">
+            <table class="table table-fixed table-hover align-middle mb-0">
+                <colgroup>
+                    <col style="width:22%" />
+                    <col style="width:17%" />
+                    <col style="width:11%" />
+                    <col style="width:11%" />
+                    <col style="width:6%" />
+                    <col style="width:13%" />
+                    <col style="width:20%" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>Ítem</th>
+                        <th>Estado</th>
+                        <th class="text-end">Precio base</th>
+                        <th class="text-end">Precio actual</th>
+                        <th class="text-center">Pujas</th>
+                        <th>Cierre (CR)</th>
+                        <th class="text-end">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model.Subastas)
+                    {
+                        <tr>
+                            <td>
+                                <strong class="d-block">@s.NombreItem</strong>
+                                <span class="text-secondary-ah" style="font-size:12px;">@s.NombreJuego</span>
+                            </td>
+                            <td>
+                                @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = s.Estado })
+                                @if (s.Estado == "Bloqueada" && !string.IsNullOrEmpty(s.MotivoBloqueo))
+                                {
+                                    <div class="mt-2" style="font-size:12px;color:var(--ah-danger);max-width:260px;">
+                                        <strong>Motivo del bloqueo:</strong> @s.MotivoBloqueo
+                                    </div>
+                                }
+                            </td>
+                            <td class="text-end">@Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = s.PrecioBase })</td>
+                            <td class="text-end">
+                                @if (s.PrecioActual > 0)
+                                {
+                                    @Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = s.PrecioActual })
+                                }
+                                else
+                                {
+                                    <span class="text-muted-ah">—</span>
+                                }
+                            </td>
+                            <td class="text-center">@s.CantidadPujas</td>
+                            <td class="text-secondary-ah">@s.FechaCierreTexto</td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                    <a href="@Url.Action("Detalle", "Catalogo", new { id = s.Id })" class="btn btn-sm btn-outline-secondary">Ver</a>
+
+                                    @if (s.PuedeEditar)
+                                    {
+                                        <a href="@Url.Action("Editar", "Subastas", new { id = s.Id })" class="btn btn-sm btn-primary">Editar</a>
+                                    }
+
+                                    @if (s.PuedePublicar)
+                                    {
+                                        using (Html.BeginForm("Publicar", "Subastas", new { id = s.Id }, FormMethod.Post, new { @class = "d-inline" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-primary">Publicar</button>
+                                        }
+                                    }
+
+                                    @if (s.PuedeEliminar)
+                                    {
+                                        using (Html.BeginForm("Eliminar", "Subastas", new { id = s.Id }, FormMethod.Post, new { @class = "d-inline", onsubmit = "return confirm('¿Seguro que deseas eliminar este borrador? El ítem volverá a tu inventario.');" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                        }
+                                    }
+
+                                    @if (s.PuedeCancelar)
+                                    {
+                                        using (Html.BeginForm("Cancelar", "Subastas", new { id = s.Id }, FormMethod.Post, new { @class = "d-inline", onsubmit = "return confirm('¿Seguro que deseas cancelar esta subasta? El ítem volverá a tu inventario.');" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+                                        }
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="text-secondary-ah mt-3 mb-0" style="font-size:12px;">
+        Solo las subastas en Borrador pueden editarse, publicarse o eliminarse. Una subasta Activa solo puede cancelarse si todavía no tiene pujas y no ha vencido.
+    </p>
+}

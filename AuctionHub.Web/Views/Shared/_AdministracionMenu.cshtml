@@ -1,0 +1,9 @@
+﻿@{
+    var accion = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<nav class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn @(accion == "Solicitudes" ? "btn-primary" : "btn-outline-secondary")" href="@Url.Action("Solicitudes", "Administracion")">Solicitudes de vendedor</a>
+    <a class="btn @(accion == "Subastas" ? "btn-primary" : "btn-outline-secondary")" href="@Url.Action("Subastas", "Administracion")">Subastas</a>
+    <a class="btn @(accion == "Usuarios" ? "btn-primary" : "btn-outline-secondary")" href="@Url.Action("Usuarios", "Administracion")">Usuarios</a>
+</nav>

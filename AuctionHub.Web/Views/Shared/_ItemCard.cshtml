@@ -1,0 +1,39 @@
+﻿@model AuctionHub.Web.ViewModels.Items.ItemCardViewModel
+
+@using AuctionHub.Web.ViewModels.Shared
+@using AuctionHub.Web.ViewModels.Shared
+
+<div class="card h-100">
+    <div class="d-flex justify-content-between p-2">
+        @Html.Partial("_RarityBadge", new RarityBadgeViewModel { Rareza = Model.Rareza })
+    </div>
+
+    @if (string.IsNullOrEmpty(Model.ImagenRuta))
+    {
+        <div class="ah-img-placeholder">[imagen]</div>
+    }
+    else
+    {
+        <img src="@Model.ImagenRuta" alt="@Model.Nombre" class="w-100" style="height: 240px; object-fit: cover;" />
+    }
+
+    <div class="card-body">
+        <div class="text-secondary-ah" style="font-size: 12px;">@Model.NombreJuego</div>
+        <h3 class="h6 mt-1">@Model.Nombre</h3>
+
+        <div class="mt-2">
+            @Html.Partial("_StateBadge", new StateBadgeViewModel { Estado = Model.EstadoItem })
+        </div>
+
+        @if (Model.MostrarAccionCrearSubasta)
+        {
+            <a class="btn btn-primary w-100 mt-3" href="@Url.Action("Crear", "Subastas", new { itemId = Model.Id })">+ Crear subasta</a>
+        }
+        else
+        {
+            <p class="text-muted-ah mt-3 mb-0" style="font-size: 12px;">
+                Solo los vendedores pueden subastar. <a href="#">Ver perfil</a>
+            </p>
+        }
+    </div>
+</div>

@@ -1,0 +1,67 @@
+﻿@model AuctionHub.Web.ViewModels.Account.RegistroViewModel
+@{
+    ViewBag.Title = "Crear cuenta";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h1 class="h3 mb-2">Crear una cuenta</h1>
+                <p class="text-secondary-ah mb-0">Regístrate para comenzar a utilizar AuctionHub.</p>
+            </div>
+
+            @using (Html.BeginForm("Registro", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                if (ViewData.ModelState.ContainsKey("") && ViewData.ModelState[""].Errors.Count > 0)
+                {
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                }
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Alias, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Alias, new { @class = "form-control", placeholder = "Nombre que verán otros usuarios", maxlength = "30", pattern = "[A-Za-z0-9_]{3,30}" })
+                    @Html.ValidationMessageFor(m => m.Alias, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Correo, new { @class = "form-label" })
+                    @Html.TextBoxFor(m => m.Correo, new { @class = "form-control", type = "email", placeholder = "correo@ejemplo.com", autocomplete = "email" })
+                    @Html.ValidationMessageFor(m => m.Correo, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Contrasena, new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.Contrasena, new { @class = "form-control", autocomplete = "new-password" })
+                    <small class="text-secondary-ah">Mínimo 8 caracteres, una mayúscula, una minúscula y un número.</small><br />
+                    @Html.ValidationMessageFor(m => m.Contrasena, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.ConfirmarContrasena, new { @class = "form-label" })
+                    @Html.PasswordFor(m => m.ConfirmarContrasena, new { @class = "form-control", autocomplete = "new-password" })
+                    @Html.ValidationMessageFor(m => m.ConfirmarContrasena, "", new { @class = "text-danger small" })
+                </div>
+
+                <div class="form-check mb-4">
+                    @Html.CheckBoxFor(m => m.AceptaTerminos, new { @class = "form-check-input" })
+                    @Html.LabelFor(m => m.AceptaTerminos, new { @class = "form-check-label" })
+                    <div>@Html.ValidationMessageFor(m => m.AceptaTerminos, "", new { @class = "text-danger small" })</div>
+                </div>
+
+                <div class="form-check mb-4">
+                    @Html.CheckBoxFor(m => m.EsMayorDe18, new { @class = "form-check-input" })
+                    @Html.LabelFor(m => m.EsMayorDe18, new { @class = "form-check-label" })
+                    <div>@Html.ValidationMessageFor(m => m.EsMayorDe18, "", new { @class = "text-danger small" })</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Crear cuenta</button>
+            }
+
+            <p class="text-center text-secondary-ah mt-4 mb-0">
+                ¿Ya tienes una cuenta?
+                @Html.ActionLink("Iniciar sesión", "Login", "Account")
+            </p>
+        </div>
+    </div>
+</div>

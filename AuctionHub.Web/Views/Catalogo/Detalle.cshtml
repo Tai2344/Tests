@@ -1,0 +1,185 @@
+﻿@model AuctionHub.Web.ViewModels.Catalogo.SubastaDetalleViewModel
+@using AuctionHub.Web.ViewModels.Shared
+
+@{
+    ViewBag.Title = "Detalle de subasta";
+
+    var volverUrl = Url.Action("Index", "Catalogo");
+    var volverTexto = "← Volver al catálogo";
+    var origen = Request.UrlReferrer;
+    if (origen != null
+        && origen.Host == Request.Url.Host
+        && !origen.AbsolutePath.StartsWith("/Catalogo/Detalle", System.StringComparison.OrdinalIgnoreCase))
+    {
+        volverUrl = origen.PathAndQuery;
+        volverTexto = "← Volver";
+    }
+}
+
+<div class="mb-4">
+    <a href="@volverUrl"
+       class="text-secondary-ah text-decoration-none">
+        @volverTexto
+    </a>
+
+    <div class="d-flex justify-content-between align-items-start mt-3">
+        <div>
+            <h1 class="h2 mb-1">@Model.NombreItem</h1>
+            <p class="text-secondary-ah mb-0">@Model.NombreJuego</p>
+        </div>
+
+        @Html.Partial(
+                           "_StateBadge",
+                           new StateBadgeViewModel
+                           {
+                               Estado = Model.EstadoSubasta
+                           })
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="p-2">
+                @Html.Partial(
+                                        "_RarityBadge",
+                                        new RarityBadgeViewModel
+                                        {
+                                            Rareza = Model.Rareza
+                                        })
+            </div>
+
+            @if (string.IsNullOrEmpty(Model.ImagenRuta))
+            {
+                <div class="ah-img-placeholder" style="min-height: 420px;">
+                    [imagen]
+                </div>
+            }
+            else
+            {
+                <img src="@Model.ImagenRuta"
+                     alt="@Model.NombreItem"
+                     class="w-100"
+                     style="height: 420px; object-fit: cover;" />
+            }
+
+            <div class="card-body">
+                <h2 class="h5">Descripción</h2>
+                <p class="mb-0">@Model.Descripcion</p>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <strong>Atributos del ítem</strong>
+            </div>
+
+            @foreach (var atributo in Model.Atributos)
+            {
+                <div class="d-flex justify-content-between px-3 py-2 border-bottom">
+                    <span>@atributo.Nombre</span>
+                    <strong>@atributo.Valor</strong>
+                </div>
+            }
+        </div>
+
+        @Html.Partial("_HistorialPujas", Model)
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-body">
+                <div class="mb-3">
+                    <span class="text-secondary-ah d-block">Vendedor</span>
+                    <strong>@Model.VendedorAlias</strong>
+                </div>
+
+                <div class="mb-3">
+                    <span class="text-secondary-ah d-block">Precio actual</span>
+
+                    <div id="precio-actual">
+                        @Html.Partial(
+                                                     "_CoinAmount",
+                                                     new CoinAmountViewModel
+                                                     {
+                                                         Monto = Model.PrecioActual
+                                                     })
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <span class="text-secondary-ah d-block">Precio base</span>
+                        <strong>@Model.PrecioBase.ToString("N0")</strong>
+                    </div>
+
+                    <div class="col-6">
+                        <span class="text-secondary-ah d-block">Incremento mín.</span>
+                        <strong>@Model.IncrementoMinimo.ToString("N0")</strong>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <span class="text-secondary-ah d-block">Termina en</span>
+                    <strong>@Model.FechaCierreTexto</strong>
+                </div>
+
+                <hr />
+                @if (Model.SubastaBloqueada)
+                {
+                    <div class="alert alert-danger">
+                        Esta subasta fue bloqueada por un administrador.
+                        @if (!string.IsNullOrWhiteSpace(Model.MotivoBloqueo))
+                        {
+                            <br /><strong>Motivo:</strong> @Model.MotivoBloqueo
+                        }
+                    </div>
+                }
+                else if (Model.SubastaDesierta)
+                {
+                    <div class="alert alert-secondary">Subasta desierta: terminó sin pujas o sin alcanzar la reserva.</div>
+                }
+                else if (Model.EstadoSubasta == "Cancelada")
+                {
+                    <div class="alert alert-secondary">Esta subasta fue cancelada por el vendedor.</div>
+                }
+                else if (Model.EstadoSubasta == "Borrador")
+                {
+                    <div class="alert alert-warning">Borrador: todavía no es pública.</div>
+                }
+                else if (Model.EstadoSubasta == "EnCierre")
+                {
+                    <div class="alert alert-warning">La subasta se está cerrando.</div>
+                }
+                else if (Model.EstadoSubasta == "Adjudicada")
+                {
+                    if (Model.GanoLaSubasta)
+                    {
+                        <div class="alert alert-success">¡Ganaste esta subasta! El ítem ya está en tu inventario.</div>
+                    }
+                    else if (Model.PerdioLaSubasta)
+                    {
+                        <div class="alert alert-secondary">Perdiste esta subasta. Tu retención fue liberada.</div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary">Subasta adjudicada.</div>
+                    }
+                }
+                else if (Model.EstaLiderando)
+                {
+                    <div class="alert alert-success">Vas liderando esta subasta.</div>
+                }
+                else if (Model.FuiSuperado)
+                {
+                    <div class="alert alert-warning">Te superaron. Puedes subir tu oferta.</div>
+                }
+
+                @Html.Partial("_PanelPuja", Model)
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script src="@Url.Content("~/Scripts/detalle-puja.js")"></script>
+}

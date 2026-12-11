@@ -1,0 +1,22 @@
+﻿@model AuctionHub.Web.ViewModels.Billetera.BilleteraViewModel
+@using System.Globalization
+
+@{
+    var formato = CultureInfo.GetCultureInfo("es-ES");
+}
+
+<div class="surface px-2 py-1" style="font-size:.8125rem;">
+    <div>
+        <strong id="header-saldo-disponible">
+            @Model.SaldoDisponible.ToString("N0", formato)
+        </strong>
+        <span aria-label="monedas">🟡</span>
+    </div>
+
+    <div class="text-muted-ah" style="font-size:11px;">
+        Retenido:
+        <span id="header-saldo-retenido">
+            @Model.SaldoRetenido.ToString("N0", formato)
+        </span>
+    </div>
+</div>

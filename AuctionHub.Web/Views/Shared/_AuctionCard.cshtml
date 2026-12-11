@@ -1,0 +1,33 @@
+﻿@model AuctionHub.Web.ViewModels.Catalogo.SubastaCardViewModel
+@using AuctionHub.Web.ViewModels.Shared
+
+<a href="@Url.Action("Detalle", "Catalogo", new { id = Model.Id })" class="card-link text-decoration-none text-reset d-block h-100">
+    <div class="card h-100">
+        <div class="p-2">
+            @Html.Partial("_RarityBadge", new RarityBadgeViewModel { Rareza = Model.Rareza })
+        </div>
+
+        @if (string.IsNullOrEmpty(Model.ImagenRuta))
+        {
+            <div class="ah-img-placeholder">[imagen]</div>
+        }
+        else
+        {
+            <img src="@Url.Content(Model.ImagenRuta)" alt="@Model.NombreItem" class="w-100" style="height:240px;object-fit:cover;" />
+        }
+
+        <div class="px-2 pt-2 text-secondary-ah" style="font-size:12px;">@Model.NombreJuego</div>
+
+        <div class="card-body pt-1">
+            <h3 class="h6">@Model.NombreItem</h3>
+            <div class="text-secondary-ah" style="font-size:12px;">@(Model.CantidadPujas > 0 ? "Precio actual" : "Precio base")</div>
+
+            @Html.Partial("_CoinAmount", new CoinAmountViewModel { Monto = Model.PrecioActual })
+
+            <div class="d-flex justify-content-between mt-3 text-secondary-ah" style="font-size:12px;">
+                <span>@(Model.CantidadPujas == 1 ? "1 puja" : Model.CantidadPujas + " pujas")</span>
+                <span>@Model.TiempoRestanteTexto</span>
+            </div>
+        </div>
+    </div>
+</a>

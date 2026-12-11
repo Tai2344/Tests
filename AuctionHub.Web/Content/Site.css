@@ -1,0 +1,410 @@
+﻿:root {
+    /* Paleta base */
+    --ah-bg: #171512;
+    --ah-surface: #27231E;
+    --ah-surface-hover: #302B25;
+    --ah-border: #433D35;
+    --ah-text: #F1ECE4;
+    --ah-text-secondary: #A8A196;
+    --ah-text-muted: #8F887D;
+    /* Acento único */
+    --ah-accent-rgb: 197, 243, 106;
+    --ah-accent-hover-rgb: 117, 159, 39;
+    --ah-accent: #C5F36A;
+    --ah-accent-hover: #759F27;
+    --ah-accent-active: #678F22;
+    --ah-on-accent: #171512;
+    /* Dorado: Legendaria + icono de moneda + chip "Ganada". No usar en otro lugar. */
+    --ah-gold: #D4AF37;
+    --ah-danger: #E5484D;
+    /* Rareza */
+    --ah-rarity-comun: #9CA3AF;
+    --ah-rarity-rara: #3B82F6;
+    --ah-rarity-epica: #A855F7;
+    --ah-rarity-legendaria: var(--ah-gold);
+    /* Estados de subasta (provisionales) */
+    --ah-state-borrador: var(--ah-rarity-comun);
+    --ah-state-activa: var(--ah-accent);
+    --ah-state-encierre: #F59E0B;
+    --ah-state-adjudicada: var(--ah-accent);
+    --ah-state-desierta: var(--ah-text-muted);
+    --ah-state-cancelada: var(--ah-danger);
+    --ah-state-bloqueada: var(--ah-danger);
+    /* Estados de participación (Mis Pujas) */
+    --ah-state-liderando: var(--ah-accent);
+    --ah-state-superado: var(--ah-danger);
+    --ah-state-ganada: var(--ah-gold);
+    --ah-state-perdida: var(--ah-text-muted);
+    /* Estado de ítem */
+    --ah-state-eninventario: var(--ah-text-secondary);
+    --ah-state-ensubasta: var(--ah-accent);
+    --ah-state-vendido: var(--ah-text-muted);
+    /* Overrides de Bootstrap */
+    --bs-body-bg: var(--ah-bg);
+    --bs-body-color: var(--ah-text);
+    --bs-border-color: var(--ah-border);
+    --bs-secondary-color: var(--ah-text-secondary);
+    --bs-tertiary-color: var(--ah-text-muted);
+    --bs-secondary-bg: var(--ah-surface);
+    --bs-tertiary-bg: var(--ah-surface-hover);
+    --bs-primary: var(--ah-accent);
+    --bs-primary-rgb: var(--ah-accent-rgb);
+    --bs-link-color: var(--ah-accent);
+    --bs-link-color-rgb: var(--ah-accent-rgb);
+    --bs-link-hover-color: var(--ah-accent-hover);
+    --bs-link-hover-color-rgb: var(--ah-accent-hover-rgb);
+    --bs-focus-ring-color: rgba(var(--ah-accent-rgb), .45);
+    --bs-border-radius: 5px;
+    --bs-border-radius-sm: 4px;
+    --bs-border-radius-lg: 6px;
+    --bs-font-sans-serif: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Base */
+body {
+    font-family: var(--bs-font-sans-serif);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+}
+
+p a:not([class]) {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+a:not([class]):hover {
+    text-decoration: underline;
+
+}
+
+input[type="checkbox"] {
+    accent-color: var(--ah-accent);
+}
+
+/* Botones */
+.btn-primary {
+    --bs-btn-bg: var(--ah-accent);
+    --bs-btn-border-color: var(--ah-accent);
+    --bs-btn-color: var(--ah-on-accent);
+    --bs-btn-hover-bg: var(--ah-accent-hover);
+    --bs-btn-hover-border-color: var(--ah-accent-hover);
+    --bs-btn-hover-color: var(--ah-on-accent);
+    --bs-btn-active-bg: var(--ah-accent-active);
+    --bs-btn-active-border-color: var(--ah-accent-active);
+    --bs-btn-active-color: var(--ah-on-accent);
+    --bs-btn-disabled-bg: var(--ah-surface-hover);
+    --bs-btn-disabled-border-color: var(--ah-border);
+    --bs-btn-disabled-color: var(--ah-text-muted);
+    font-weight: 600;
+}
+
+.btn-outline-secondary,
+.btn-secondary {
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--ah-border);
+    --bs-btn-color: var(--ah-text);
+    --bs-btn-hover-bg: var(--ah-surface-hover);
+    --bs-btn-hover-border-color: var(--ah-text-secondary);
+    --bs-btn-hover-color: var(--ah-text);
+    --bs-btn-active-bg: var(--ah-border);
+    --bs-btn-active-border-color: var(--ah-text-secondary);
+    --bs-btn-active-color: var(--ah-text);
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--ah-border);
+    --bs-btn-disabled-color: var(--ah-text-muted);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--ah-accent);
+    --bs-btn-border-color: var(--ah-accent);
+    --bs-btn-hover-bg: var(--ah-accent-hover);
+    --bs-btn-hover-border-color: var(--ah-accent-hover);
+    --bs-btn-hover-color: var(--ah-on-accent);
+    --bs-btn-active-bg: var(--ah-accent-active);
+    --bs-btn-active-border-color: var(--ah-accent-active);
+    --bs-btn-active-color: var(--ah-on-accent);
+    --bs-btn-disabled-color: var(--ah-text-muted);
+    --bs-btn-disabled-border-color: var(--ah-border);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--ah-text-secondary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* Superficies */
+.card {
+    --bs-card-bg: var(--ah-surface);
+    --bs-card-border-color: var(--ah-border);
+    --bs-card-color: var(--ah-text);
+}
+
+.surface {
+    background-color: var(--ah-surface);
+    border: 1px solid var(--ah-border);
+    border-radius: var(--bs-border-radius);
+    color: var(--ah-text);
+}
+a.card-link .card {
+    transition: border-color .15s ease;
+}
+a.card-link:hover .card,
+a.card-link:focus-visible .card {
+    border-color: var(--ah-text-secondary);
+}
+
+/* Placeholder de imagen (sin logos ni imágenes oficiales aún) */
+.ah-img-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 240px;
+    background-color: var(--ah-surface-hover);
+    color: var(--ah-text-secondary);
+    font-size: .875rem;
+}
+
+/* Badges de rareza y estado */
+.rarity-badge,
+.state-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid currentColor;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+    .rarity-badge::before,
+    .state-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+.rarity-badge {
+    border-radius: 3px;
+    padding: 2px 7px;
+    line-height: 1.4;
+}
+
+.state-badge {
+    border-radius: 4px;
+    padding: 3px 9px;
+}
+
+.rarity-comun {
+    color: var(--ah-rarity-comun);
+}
+
+.rarity-rara {
+    color: var(--ah-rarity-rara);
+}
+
+.rarity-epica {
+    color: var(--ah-rarity-epica);
+}
+
+.rarity-legendaria {
+    color: var(--ah-rarity-legendaria);
+}
+
+.state-borrador {
+    color: var(--ah-state-borrador);
+}
+
+.state-activa {
+    color: var(--ah-state-activa);
+}
+
+.state-encierre {
+    color: var(--ah-state-encierre);
+}
+
+.state-desierta {
+    color: var(--ah-state-desierta);
+}
+
+.state-cancelada {
+    color: var(--ah-state-cancelada);
+}
+
+.state-bloqueada {
+    color: var(--ah-state-bloqueada);
+}
+
+.state-liderando {
+    color: var(--ah-state-liderando);
+}
+
+.state-superado {
+    color: var(--ah-state-superado);
+}
+
+.state-perdida {
+    color: var(--ah-state-perdida);
+}
+
+.state-eninventario {
+    color: var(--ah-state-eninventario);
+}
+
+.state-ensubasta {
+    color: var(--ah-state-ensubasta);
+}
+
+.state-vendido {
+    color: var(--ah-state-vendido);
+}
+
+/* Chips rellenos */
+.state-adjudicada,
+.state-ganada {
+    color: var(--ah-on-accent);
+}
+
+.state-adjudicada {
+    background-color: var(--ah-state-adjudicada);
+    border-color: var(--ah-state-adjudicada);
+}
+
+.state-ganada {
+    background-color: var(--ah-state-ganada);
+    border-color: var(--ah-state-ganada);
+}
+
+/* Monedas */
+.coin-amount {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ah-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+    .coin-amount svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+    }
+
+/* Tablas */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ah-text);
+    --bs-table-border-color: var(--ah-border);
+    --bs-table-striped-bg: var(--ah-surface);
+    --bs-table-hover-bg: var(--ah-surface-hover);
+}
+
+    .table thead th {
+        color: var(--ah-text-secondary);
+        font-weight: 600;
+        border-bottom: 1px solid var(--ah-border);
+        white-space: nowrap;
+    }
+
+    .table > :not(caption) > * > * {
+        padding: .75rem 1rem;
+    }
+
+.table-fixed {
+    table-layout: fixed;
+    min-width: 960px;
+}
+
+    .table-fixed td {
+        overflow-wrap: anywhere;
+    }
+
+/* Formularios */
+.form-control,
+.form-select {
+    background-color: var(--ah-surface);
+    border-color: var(--ah-border);
+    color: var(--ah-text);
+}
+
+    .form-control::placeholder {
+        color: var(--ah-text-muted);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: var(--ah-surface);
+        border-color: var(--ah-text-secondary);
+        color: var(--ah-text);
+        box-shadow: none;
+    }
+
+.form-check-input:focus {
+    border-color: var(--ah-text-secondary);
+    box-shadow: none;
+}
+
+.form-control.input-validation-error,
+.form-select.input-validation-error,
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--ah-danger);
+}
+
+/* Navegación */
+.pagination {
+    --bs-pagination-bg: var(--ah-surface);
+    --bs-pagination-border-color: var(--ah-border);
+    --bs-pagination-color: var(--ah-text);
+    --bs-pagination-hover-bg: var(--ah-surface-hover);
+    --bs-pagination-hover-border-color: var(--ah-border);
+    --bs-pagination-hover-color: var(--ah-text);
+    --bs-pagination-focus-bg: var(--ah-surface-hover);
+    --bs-pagination-focus-color: var(--ah-text);
+    --bs-pagination-focus-box-shadow: none;
+    --bs-pagination-active-bg: var(--ah-accent);
+    --bs-pagination-active-border-color: var(--ah-accent);
+    --bs-pagination-active-color: var(--ah-on-accent);
+}
+
+.dropdown-menu {
+    --bs-dropdown-bg: var(--ah-surface);
+    --bs-dropdown-border-color: var(--ah-border);
+    --bs-dropdown-divider-bg: var(--ah-border);
+    --bs-dropdown-link-color: var(--ah-text);
+    --bs-dropdown-link-hover-color: var(--ah-text);
+    --bs-dropdown-link-hover-bg: var(--ah-surface-hover);
+    --bs-dropdown-link-active-color: var(--ah-text);
+    --bs-dropdown-link-active-bg: var(--ah-border);
+}
+
+button.surface:hover {
+    background-color: var(--ah-surface-hover);
+}
+
+/* Utilidades propias */
+.text-secondary-ah {
+    color: var(--ah-text-secondary);
+}
+
+.text-muted-ah {
+    color: var(--ah-text-muted);
+}
+
+a.text-secondary-ah:hover,
+a.text-secondary-ah:focus-visible {
+    color: var(--ah-text);
+}
+
+.validation-summary-valid {
+    display: none;
+}
